@@ -338,16 +338,16 @@
         <div class="topic-chip">KVKK &amp; Mahremiyet</div>
       </div>
 
-      <form id="startForm">
-        <div class="form-group">
-          <label for="playerName" class="label-stack">
-            <span class="label-nick">Takma ad (opsiyonel)</span>
-            <span class="label-name">Ad</span>
-          </label>
-          <input id="playerName" type="text" placeholder="Adını veya takma adını yaz" maxlength="40" required />
-        </div>
-        <button type="submit" class="btn-primary">Testi Başlat</button>
-      </form>
+ <form id="startForm" onsubmit="return false;">
+  <div class="form-group">
+    <label for="playerName" class="label-stack">
+      <span class="label-nick">Takma ad (opsiyonel)</span>
+      <span class="label-name">Ad</span>
+    </label>
+    <input id="playerName" type="text" placeholder="Adını veya takma adını yaz" maxlength="40" required />
+  </div>
+  <button id="startBtn" type="button" class="btn-primary">Testi Başlat</button>
+</form>
     </section>
 
     <!-- SORU EKRANI -->
@@ -412,6 +412,32 @@
 
   <script>
     // Kendi Firebase Realtime Database bilgilerini buraya gir:
+  document.addEventListener("DOMContentLoaded", () => {
+  const startForm = document.getElementById("startForm");
+  const startBtn = document.getElementById("startBtn");
+
+  function triggerStart(e) {
+    if (e) e.preventDefault();
+    if (typeof startQuiz === "function") {
+      startQuiz();
+      return;
+    }
+    const startView = document.getElementById("viewStart");
+    const quizView = document.getElementById("viewQuiz");
+    if (startView && quizView) {
+      startView.classList.add("hidden");
+      quizView.classList.remove("hidden");
+    }
+  }
+
+  if (startForm) {
+    startForm.addEventListener("submit", triggerStart);
+  }
+  if (startBtn) {
+    startBtn.addEventListener("click", triggerStart);
+  }
+});
+    
     const FIREBASE_CONFIG = {
       apiKey: "FIREBASE_API_KEY",
       databaseURL: "https://PROJE_ADI-default-rtdb.firebaseio.com"
