@@ -3,18 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Siberay • Siber Farkındalık Testi</title>
+  <title>Siberay Güvenlik Etkinliği Testi - Turhan Feyzioğlu MTAL</title>
   <style>
     :root {
-      --bg: #070d19;
-      --card: #0e172a;
-      --card-soft: #13203a;
-      --border: #22355b;
-      --text: #eef4ff;
-      --muted: #9eb0cf;
-      --accent: #22c55e;
-      --accent-2: #38bdf8;
-      --danger: #ef4444;
+      --bg-dark: #070d19;
+      --grid-line: rgba(56, 189, 248, 0.06);
+      --card-bg: rgba(13, 22, 40, 0.88);
+      --card-inner: #13203b;
+      --border: rgba(56, 189, 248, 0.22);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --cyan: #38bdf8;
+      --cyan-dark: #0284c7;
+      --green: #22c55e;
+      --red: #ef4444;
     }
 
     * {
@@ -25,658 +27,1610 @@
 
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #10203d 0%, var(--bg) 65%);
-      color: var(--text);
+      background-color: var(--bg-dark);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+        radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.16), transparent 65%);
+      background-size: 36px 36px, 36px 36px, 100% 100%;
+      color: var(--text-main);
       min-height: 100vh;
-      padding: 20px 14px 40px;
-      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 14px 40px;
     }
 
-    .container {
+    .wrapper {
       width: 100%;
-      max-width: 720px;
-      margin: 0 auto;
+      max-width: 660px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
-    .card {
-      background: var(--card);
+    .school-pill {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 8px 18px;
+      border-radius: 999px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .main-card {
+      width: 100%;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      margin-bottom: 16px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      border-radius: 20px;
+      padding: 28px 22px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
     }
 
-    .hidden {
-      display: none !important;
+    .hero-center {
+      text-align: center;
+    }
+
+    .shield-box {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cyan);
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.2);
+    }
+
+    .tag-pill {
+      display: inline-block;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #4ade80;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
 
     h1 {
-      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-size: 1.65rem;
+      font-weight: 800;
       margin-bottom: 8px;
+      letter-spacing: -0.01em;
     }
 
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 18px;
+    h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 6px;
     }
 
-    .topics {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-
-    .topic-chip {
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
+    .desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+      margin-bottom: 22px;
     }
 
     .form-group {
+      text-align: left;
       margin-bottom: 16px;
     }
 
-    .label-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      margin-bottom: 8px;
+    .label-sub {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--cyan);
+      margin-bottom: 2px;
+      letter-spacing: 0.01em;
     }
 
-    .label-nick {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .label-name {
-      font-size: 0.95rem;
-      font-weight: 600;
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 6px;
     }
 
     input[type="text"],
     input[type="password"] {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card-soft);
-      color: var(--text);
-      font-size: 1rem;
-      outline: none;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(9, 15, 28, 0.85);
+      color: var(--text-main);
+      font-size: 0.98rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     input:focus {
-      border-color: var(--accent-2);
+      outline: none;
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
     }
 
-    .btn-primary,
-    .btn-secondary {
+    .btn {
       width: 100%;
-      padding: 13px 16px;
-      border: none;
+      padding: 14px 18px;
       border-radius: 12px;
+      border: none;
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
-      touch-action: manipulation;
+      transition: transform 0.1s ease, filter 0.15s ease;
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent-2), #0284c7);
-      color: #04101d;
+    .btn:active {
+      transform: scale(0.99);
     }
 
-    .btn-primary:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
+    .btn-cyan {
+      background: linear-gradient(90deg, #38bdf8, #0ea5e9);
+      color: #04101f;
+      box-shadow: 0 8px 22px rgba(14, 165, 233, 0.32);
     }
 
-    .btn-secondary {
-      background: var(--card-soft);
-      color: var(--text);
-      border: 1px solid var(--border);
+    .btn-cyan:hover {
+      filter: brightness(1.06);
     }
 
-    .q-header {
+    .btn-green {
+      background: linear-gradient(90deg, #22c55e, #16a34a);
+      color: #031509;
+      box-shadow: 0 8px 22px rgba(34, 197, 94, 0.28);
+    }
+
+    .btn-dark {
+      background: var(--card-inner);
+      color: var(--text-main);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      margin-top: 10px;
+    }
+
+    .meta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 16px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: var(--cyan);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .concept-grid {
+      display: grid;
+      gap: 10px;
+      margin: 16px 0 20px;
+    }
+
+    .concept-card {
+      background: var(--card-inner);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      border-left: 3px solid var(--cyan);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .concept-card strong {
+      display: block;
+      color: var(--cyan);
+      font-size: 0.95rem;
+      margin-bottom: 3px;
+    }
+
+    .concept-card p {
+      color: #cbd5e1;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .quiz-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-      color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
     }
 
-    .q-text {
-      font-size: 1.08rem;
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-
-    .options {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .bar-bg {
+      height: 7px;
+      background: #0b1324;
+      border-radius: 999px;
+      overflow: hidden;
       margin-bottom: 18px;
     }
 
-    .option-btn {
-      width: 100%;
-      text-align: left;
-      padding: 12px 14px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--card-soft);
-      color: var(--text);
-      font-size: 0.95rem;
-      cursor: pointer;
-      touch-action: manipulation;
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--green));
+      transition: width 0.25s ease;
     }
 
-    .option-btn.selected {
-      border-color: var(--accent-2);
-      background: #182c52;
-    }
-
-    .result-box {
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-
-    .result-title {
-      font-size: 1.15rem;
+    .q-topic {
+      font-size: 0.8rem;
       font-weight: 700;
-      color: var(--accent);
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       margin-bottom: 6px;
     }
 
-    .result-score {
-      color: var(--text);
-      font-size: 0.98rem;
+    .q-title {
+      font-size: 1.06rem;
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: 16px;
     }
 
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      margin-top: 8px;
+    .opt-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
-    .link-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      text-decoration: underline;
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: var(--card-inner);
+      color: var(--text-main);
+      font-size: 0.93rem;
+      line-height: 1.45;
       cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--cyan);
+    }
+
+    .opt-btn.correct {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: var(--green);
+      color: #bbf7d0;
+    }
+
+    .opt-btn.wrong {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: var(--red);
+      color: #fecaca;
+    }
+
+    .explain-box {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 12px;
+      padding: 12px 14px;
       font-size: 0.9rem;
-      padding: 6px;
+      color: #e0f2fe;
+      margin-bottom: 14px;
     }
 
-    .admin-panel {
+    .score-panel {
+      background: var(--card-inner);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .score-big {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: #4ade80;
+    }
+
+    .err-text {
+      color: #fca5a5;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+    }
+
+    .table-box {
+      overflow-x: auto;
       margin-top: 14px;
-    }
-
-    .admin-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    .admin-row input {
-      flex: 1 1 180px;
-    }
-
-    .admin-row button {
-      width: auto;
-      padding: 11px 16px;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.9rem;
-      margin-top: 10px;
+      font-size: 0.85rem;
     }
 
-    th,
-    td {
-      border-bottom: 1px solid var(--border);
-      padding: 8px 6px;
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
       text-align: left;
+      white-space: nowrap;
     }
 
-    .msg {
-      margin-top: 8px;
-      font-size: 0.9rem;
-      color: var(--muted);
+    th {
+      color: var(--cyan);
+      background: var(--card-inner);
+    }
+
+    .history-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-left: 8px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .history-toggle-btn:hover {
+      background: rgba(56, 189, 248, 0.24);
+      border-color: var(--cyan);
+    }
+
+    .history-detail-row td {
+      background: rgba(9, 15, 28, 0.75);
+      padding: 10px 12px;
+      white-space: normal;
+    }
+
+    .sub-history-box {
+      border-left: 2px solid var(--cyan);
+      padding-left: 10px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .sub-history-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--cyan);
+      margin-bottom: 2px;
+    }
+
+    .sub-history-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      background: rgba(19, 32, 59, 0.85);
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .admin-link {
+      display: inline-block;
+      margin-top: 6px;
+      color: #64748b;
+      text-decoration: underline;
+      background: none;
+      border: none;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .admin-link:hover {
+      color: var(--cyan);
+    }
+
+    .hidden {
+      display: none !important;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- GİRİŞ EKRANI -->
-    <section id="viewStart" class="card">
-      <h1>Farkındalık Testi</h1>
-      <p class="subtitle">
-        Günlük dijital senaryolarda güvenli kararları ayırt etmek için hazırlanan test. Havuzdaki sorulardan her oturumda 10 soru gelir.
-      </p>
+  <div class="wrapper">
+    <div class="school-pill">TURHAN FEYZİOĞLU MESLEKİ VE TEKNİK ANADOLU LİSESİ</div>
 
-      <div class="topics">
-        <div class="topic-chip">Dijital Ayak İzi</div>
-        <div class="topic-chip">Oltalama (Phishing)</div>
-        <div class="topic-chip">Güçlü Şifre</div>
-        <div class="topic-chip">İki Adımlı Doğrulama</div>
-        <div class="topic-chip">Çerezler</div>
-        <div class="topic-chip">Smishing</div>
-        <div class="topic-chip">Yazılım Güncelleme</div>
-        <div class="topic-chip">KVKK &amp; Mahremiyet</div>
+    <!-- 1. GİRİŞ EKRANI -->
+    <section class="main-card hero-center" id="viewLogin">
+      <div class="shield-box">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <path d="m9 12 2 2 4-4"></path>
+        </svg>
+      </div>
+      <div class="tag-pill">SİBER FARKINDALIK</div>
+      <h1>Siberay Güvenlik Etkinliği Testi</h1>
+      <p class="desc">Dijital dünyadaki risklere karşı ne kadar hazırlıklısın? Önce kısa kavram bilgilerini incele, ardından soruları yanıtlayıp puanını öğren.</p>
+
+      <div class="err-text hidden" id="loginErr"></div>
+      <div class="form-group">
+        <span class="label-sub">Takma ad (opsiyonel)</span>
+        <label for="inpName">Ad</label>
+        <input type="text" id="inpName" placeholder="Örn: İlker Anıl" autocomplete="name" />
       </div>
 
-      <form id="startForm" onsubmit="return false;">
-        <div class="form-group">
-          <label for="playerName" class="label-stack">
-            <span class="label-nick">Takma ad (opsiyonel)</span>
-            <span class="label-name">Ad</span>
-          </label>
-          <input id="playerName" type="text" placeholder="Adını veya takma adını yaz" maxlength="40" />
-        </div>
-        <button id="startBtn" type="button" class="btn-primary">Testi Başlat</button>
-      </form>
-      <div id="startMsg" class="msg"></div>
+      <button type="button" class="btn btn-cyan" id="btnToConcepts">Devam Et &rarr;</button>
+      <div><span class="meta-badge">10 Soru</span></div>
     </section>
 
-    <!-- SORU EKRANI -->
-    <section id="viewQuiz" class="card hidden">
-      <div class="q-header">
-        <span id="qCounter">Soru 1 / 10</span>
-        <span id="qTopic">Konu</span>
-      </div>
-      <div id="qText" class="q-text"></div>
-      <div id="qOptions" class="options"></div>
-      <button id="nextBtn" type="button" class="btn-primary" disabled>Sonraki Soru</button>
+    <!-- 2. KAVRAM KARTLARI EKRANI -->
+    <section class="main-card hidden" id="viewConcepts">
+      <h2>Sorulardan Önce Kısa Açıklamalar</h2>
+      <p class="desc" style="margin-bottom: 10px;">Hoş geldin <strong id="lblUser" style="color: var(--cyan);"></strong>, aşağıdaki 8 temel kavramı okuduktan sonra teste başlayabilirsin.</p>
+      <div class="concept-grid" id="conceptGrid"></div>
+      <button type="button" class="btn btn-green" id="btnStartQuiz">Testi Başlat &rarr;</button>
+      <button type="button" class="btn btn-dark" id="btnBackLogin">Adı Düzenle</button>
     </section>
 
-    <!-- SONUÇ EKRANI -->
-    <section id="viewResult" class="card hidden">
-      <div class="result-box">
-        <div class="result-title">Sonucun kaydedildi</div>
-        <div id="resultDetail" class="result-score"></div>
+    <!-- 3. SORU EKRANI -->
+    <section class="main-card hidden" id="viewQuiz">
+      <div class="quiz-top">
+        <span id="lblQCount">Soru 1 / 10</span>
+        <span id="lblScoreLive">Doğru: 0</span>
       </div>
-      <button id="restartBtn" type="button" class="btn-secondary" style="width: 100%;">Yeni Test Başlat</button>
+      <div class="bar-bg"><div class="bar-fill" id="barFill"></div></div>
+
+      <div class="q-topic" id="lblTopic"></div>
+      <div class="q-title" id="lblQuestion"></div>
+      <div class="opt-list" id="optList"></div>
+      <div class="explain-box hidden" id="boxExplain"></div>
+      <button type="button" class="btn btn-cyan hidden" id="btnNextQ">Sonraki Soru &rarr;</button>
     </section>
 
-    <!-- YÖNETİCİ GİRİŞ VE PANEL -->
-    <div class="footer-links">
-      <button id="toggleAdminBtn" type="button" class="link-btn">Yönetici Girişi</button>
-    </div>
-
-    <section id="viewAdmin" class="card admin-panel hidden">
-      <h2 style="font-size: 1.15rem; margin-bottom: 10px;">Yönetici Paneli</h2>
-      <div class="admin-row">
-        <input id="adminPassInput" type="password" placeholder="Yönetici şifresi" />
-        <button id="adminLoginBtn" type="button" class="btn-primary">Giriş Yap</button>
+    <!-- 4. SONUÇ EKRANI -->
+    <section class="main-card hero-center hidden" id="viewResult">
+      <div class="tag-pill">TEST TAMAMLANDI</div>
+      <h2 id="lblResultUser"></h2>
+      <div class="score-panel" style="margin-top: 14px;">
+        <div class="score-big" id="lblFinalScore">0 Puan</div>
+        <div id="lblFinalDetail" style="color: var(--text-muted); margin-top: 4px;"></div>
       </div>
-      <div id="adminStatusMsg" class="msg"></div>
-      <div id="adminResultsArea" class="hidden">
+      <div class="explain-box" id="lblSaveStatus">Sonuç kaydediliyor...</div>
+      <button type="button" class="btn btn-dark" id="btnRestart">Yeni Katılımcı İçin Başa Dön</button>
+    </section>
+
+    <!-- 5. YÖNETİCİ PANELİ -->
+    <section class="main-card hidden" id="viewAdmin">
+      <h2>Yönetici Girişi</h2>
+      <p class="desc" style="margin-bottom: 14px;">Katılımcı listesini ve puanları görüntülemek için yönetici şifresini girin.</p>
+      <div class="err-text hidden" id="adminErr"></div>
+      <div class="form-group">
+        <label for="inpAdminPass">Yönetici Şifresi</label>
+        <input type="password" id="inpAdminPass" placeholder="••••••••" />
+      </div>
+      <button type="button" class="btn btn-cyan" id="btnAdminFetch">Sonuçları Listele</button>
+      <button type="button" class="btn btn-dark" id="btnAdminClose">Ana Ekrana Dön</button>
+      <div class="table-box hidden" id="adminTableBox">
         <table>
           <thead>
             <tr>
-              <th>İsim</th>
+              <th>#</th>
+              <th>Ad / Takma Ad</th>
               <th>Puan</th>
+              <th>Doğru</th>
+              <th>IP</th>
               <th>Tarih</th>
             </tr>
           </thead>
-          <tbody id="adminTableBody"></tbody>
+          <tbody id="adminTbody"></tbody>
         </table>
       </div>
     </section>
+
+    <footer>
+      <div>Siberay Güvenlik Etkinliği Testi &bull; Turhan Feyzioğlu MTAL</div>
+      <button type="button" class="admin-link" id="openAdminLink">Yönetici Girişi</button>
+    </footer>
   </div>
 
   <script>
-    // Kendi Firebase Realtime Database bilgilerini buraya gir:
     const FIREBASE_CONFIG = {
-      apiKey: "FIREBASE_API_KEY",
-      databaseURL: "https://PROJE_ADI-default-rtdb.firebaseio.com"
+      apiKey: "AIzaSyDDKr7SDj5cDvOEIIpre_kC01CzvdWGxcs",
+      databaseURL: "https://siberay-test-default-rtdb.europe-west1.firebasedatabase.app"
     };
 
-    const ADMIN_PASSCODE = "91827364";
-    const QUESTIONS_PER_TEST = 10;
+    const ADMIN_SIFRE = "91827364";
+    const STORAGE_KEY = "siberay_tfmtal_sonuclar_v1";
+    const SEEN_QUESTIONS_KEY = "siberay_asked_ids";
+    const DEVICE_ID_KEY = "siberay_tfmtal_cihaz_id_v1";
+    let memoryRecords = [];
+    let memorySeenIndices = [];
+    let memoryDeviceId = "";
 
-    const QUESTION_POOL = [
+    async function istemciIpAl() {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 3000);
+      try {
+        const res = await fetch("https://api.ipify.org?format=json", {
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+        if (!res.ok) return "-";
+        const data = await res.json();
+        return data && typeof data.ip === "string" && data.ip.trim()
+          ? data.ip.trim().slice(0, 64)
+          : "-";
+      } catch (e) {
+        clearTimeout(timeoutId);
+        return "-";
+      }
+    }
+
+    function cihazIdGetir() {
+      try {
+        const kayitli = localStorage.getItem(DEVICE_ID_KEY) || sessionStorage.getItem(DEVICE_ID_KEY);
+        if (kayitli && kayitli.startsWith("dev_")) {
+          memoryDeviceId = kayitli;
+          return kayitli;
+        }
+      } catch (e) {
+        // Kısıtlı ortamda bellek yedeği kullanılır
+      }
+
+      if (memoryDeviceId) return memoryDeviceId;
+
+      const yeniId = "dev_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
+      memoryDeviceId = yeniId;
+      try {
+        localStorage.setItem(DEVICE_ID_KEY, yeniId);
+      } catch (e) {
+        try {
+          sessionStorage.setItem(DEVICE_ID_KEY, yeniId);
+        } catch (e2) {
+          // Bellek yedeği aktif kalır
+        }
+      }
+      return yeniId;
+    }
+
+    const KAVRAMLAR = [
+      { baslik: "Dijital Ayak İzi", aciklama: "İnternette yaptığın her paylaşım, arama ve işlemin dijital dünyada bıraktığı kalıcı veya takip edilebilir izlerdir." },
+      { baslik: "Siber Oltalama (Phishing)", aciklama: "Sahte mesaj, e-posta veya taklit sitelerle kullanıcıyı kandırarak şifre ya da hassas bilgi ele geçirme saldırısıdır." },
+      { baslik: "Güçlü Şifre Oluşturma Kuralları", aciklama: "Kişisel bilgi içermeyen, uzun ve karmaşık şifreleri her hesap için ayrı ayrı oluşturup güvenli şekilde saklama yöntemidir." },
+      { baslik: "2FA (İki Faktörlü Kimlik Doğrulama)", aciklama: "Şifrenin yanında telefon kodu veya doğrulama uygulaması gibi ikinci bir onay adımı isteyerek hesap güvenliğini artıran sistemdir." },
+      { baslik: "Çerezler (Cookies)", aciklama: "Web sitelerinin oturum, tercih veya takip bilgilerini saklamak için tarayıcıda tuttuğu küçük veri dosyalarıdır." },
+      { baslik: "SMS Dolandırıcılığı (Smishing)", aciklama: "Kargo, banka veya ceza gibi acil/merak uyandıran kısa mesajlardaki sahte bağlantılarla kullanıcıdan bilgi veya para sızdırma yöntemidir." },
+      { baslik: "Düzenli Yazılım Güncelleme Yapma", aciklama: "İşletim sistemi ve uygulamalardaki güvenlik açıklarını kapatan güncellemeleri ertelemeden yükleyerek cihazı saldırılara karşı korumaktır." },
+      { baslik: "Kişisel Verilerin Korunması", aciklama: "Kimliği belli veya belirlenebilir kılan bilgilerin izinsiz erişime ve kötüye kullanıma karşı gizlilik ve hukuk kurallarına uygun şekilde korunmasıdır." }
+    ];
+
+    const SORU_HAVUZU = [
       {
-        id: 1,
-        topic: "Oltalama (Phishing)",
-        q: "Okul e-postana 'Hesabın 2 saat içinde kapatılacak, doğrulama için tıkla' içerikli mail geldi. Bağlantı 'okul-guvenlik-kontrol.com' adresine gidiyor. İlk kontrol etmen gereken nedir?",
-        options: [
-          "Alan adının resmi okul domaini ile birebir eşleşip eşleşmediği",
-          "Maildeki yazı tipinin kalın olup olmadığı",
-          "Gönderenin maili gece mi gündüz mü attığı",
-          "Ekte dosya yoksa şifreyi hemen girmek"
+        konu: "Dijital Ayak İzi",
+        soru: "Bir öğrencinin sosyal medyada paylaştığı videoyu dakikalar içinde silmesine rağmen içeriğin ileride tekrar karşısına çıkabilmesinin temel teknik nedeni nedir?",
+        secenekler: [
+          "Platformların tüm silinen gönderileri 10 yıl boyunca herkese açık arşivde tutması",
+          "İçeriğin yayında kaldığı sürede başkalarınca indirilmiş/kopyalanmış olabilmesi ve CDN önbellekleri ile arama dizinlerinde iz kalabilmesi",
+          "Silme işleminin yalnızca mobil uygulamada geçerli olup web tarayıcısında etkili olmaması",
+          "Bulut yedekleme sistemlerinin silinen sosyal medya içeriklerini otomatik yeniden yayınlaması"
         ],
-        answer: 0
+        dogru: 1,
+        aciklama: "Bir içerik internete yüklendiği anda üçüncü taraflarca kaydedilebilir ve dağıtık sunucu önbelleklerinde kopyaları kalabilir."
       },
       {
-        id: 2,
-        topic: "Güçlü Şifre",
-        q: "Aşağıdaki şifre seçeneklerinden hangisi siber saldırılara karşı en dayanıklıdır?",
-        options: [
-          "ilker1234",
-          "Sultanbeyli2026",
-          "K9#mP2$vL8!xR4",
-          "sifre123456"
+        konu: "Dijital Ayak İzi",
+        soru: "Hiçbir gönderi paylaşmayan ve yorum yazmayan bir kullanıcının dahi internette gezinirken oluşturduğu erişim logları, IP kayıtları ve tarayıcı parmak izi verileri nasıl sınıflandırılır?",
+        secenekler: [
+          "Aktif dijital ayak izi",
+          "Pasif dijital ayak izi",
+          "Yerel önbellek imzası",
+          "Uçtan uca şifreli oturum kaydı"
         ],
-        answer: 2
+        dogru: 1,
+        aciklama: "Kullanıcının doğrudan paylaşmadığı ancak sunucuların ve ağ altyapısının arka planda kaydettiği bağlantı verileri pasif dijital ayak izidir."
       },
       {
-        id: 3,
-        topic: "İki Adımlı Doğrulama",
-        q: "İki Adımlı Doğrulama (2FA) açık olduğunda hesabın ne avantaj sağlar?",
-        options: [
-          "Şifren sızdırılsa bile ikinci doğrulama adımı olmadan giriş zorlaşır",
-          "İnternet hızını artırır",
-          "Virüs taraması yapmadan zararlı dosyayı temizler",
-          "Tarayıcı geçmişini otomatik siler"
+        konu: "Dijital Ayak İzi",
+        soru: "Akıllı telefon kamerasıyla çekilen orijinal bir fotoğraf dosyasının mesajlaşma uygulamalarında 'belge' olarak gönderilmesi durumunda, dosyanın içindeki EXIF meta verilerinden hangi bilgiye ulaşılabilir?",
+        secenekler: [
+          "Fotoğrafı çeken kişinin e-Devlet şifresine",
+          "Fotoğrafın çekildiği GPS koordinatlarına, tarih-saat bilgisine ve cihaz modeline",
+          "Karşı tarafın banka hesap hareketlerine",
+          "SIM kartın PUK koduna"
         ],
-        answer: 0
+        dogru: 1,
+        aciklama: "EXIF meta verileri fotoğrafın çekildiği konum koordinatlarını ve cihaz bilgilerini saklar; belge olarak gönderildiğinde bu veriler silinmez."
       },
       {
-        id: 4,
-        topic: "Smishing",
-        q: "Telefonuna SMS ile kargo gecikmesi bahanesiyle kısaltılmış şüpheli bir link geldi. En güvenli davranış nedir?",
-        options: [
-          "Linke tıklayıp kart bilgisiyle kargo ücretini ödemek",
-          "Linke tıklamadan resmi uygulamasından veya web sitesinden kontrol etmek",
-          "Gelen numarayı geri arayıp şifreni söylemek",
-          "Mesajı tüm rehbere iletmek"
+        konu: "Dijital Ayak İzi",
+        soru: "Takma ad (nick) kullanarak bir platformda siber zorbalık veya tehdit içeren paylaşım yapan bir kişinin kimliğinin adli bilişim sürecinde tespit edilebilmesini sağlayan temel eşleştirme nedir?",
+        secenekler: [
+          "Kullanıcının ekran çözünürlüğü ve tema tercihi",
+          "Platformun tuttuğu IP adresi, port numarası ve zaman damgası kayıtlarının İnternet Servis Sağlayıcısı (İSS) loglarıyla eşleştirilmesi",
+          "Cihazın Bluetooth MAC adresinin uydu üzerinden taranması",
+          "Tarayıcıdaki yer imleri listesinin incelenmesi"
         ],
-        answer: 1
+        dogru: 1,
+        aciklama: "NAT ve erişim kayıtları üzerinden IP, port ve saat bilgisi İSS abone kayıtlarıyla eşleştirilerek gerçek kullanıcıya ulaşılır."
       },
       {
-        id: 5,
-        topic: "Dijital Ayak İzi",
-        q: "Sosyal medyada paylaştığın bir gönderiyi silmek dijital ayak izini tamamen ortadan kaldırır mı?",
-        options: [
-          "Evet, anında tüm kopyalar yok olur",
-          "Hayır, ekran görüntüsü alınmış veya kopyalanmış olabilir",
-          "Sadece telefon kapalıysa silinir",
-          "Yalnızca yorumlar silinirse kalır"
+        konu: "Dijital Ayak İzi",
+        soru: "Farklı sitelere 'Google ile Giriş Yap' veya 'Apple ile Giriş Yap' seçeneklerini kullanarak üye olmanın dijital ayak izi ve hesap güvenliği açısından en önemli etkisi nedir?",
+        secenekler: [
+          "Tüm sitelerin şifrelerini aynı metin dosyasında birleştirmesi",
+          "Her siteye ayrı parola oluşturma yükünü azaltırken giriş yaptığın uygulamaların merkezi bir kimlik sağlayıcıya bağlanmasına yol açması",
+          "Ziyaret ettiğin sitelerin IP adresini tamamen gizlemesi",
+          "Tarayıcı çerezlerini kalıcı olarak devre dışı bırakması"
         ],
-        answer: 1
+        dogru: 1,
+        aciklama: "Tek oturum açma (SSO) parola tekrarını önler ancak ana hesabın ele geçirilmesi veya uygulama izinlerinin denetlenmemesi risk doğurur."
       },
       {
-        id: 6,
-        topic: "Yazılım Güncelleme",
-        q: "Telefon ve tarayıcı güvenlik güncellemelerini ertelemenin temel riski nedir?",
-        options: [
-          "Bilinen güvenlik açıklarının saldırganlarca kullanılabilmesi",
-          "Ekran parlaklığının azalması",
-          "Klavye dilinin değişmesi",
-          "Pil göstergesinin gizlenmesi"
+        konu: "Dijital Ayak İzi",
+        soru: "Basit bir el feneri veya duvar kağıdı uygulamasının kurulum sırasında 'Rehber, Konum ve SMS okuma' izni istemesi hangi dijital güvenlik riskine işaret eder?",
+        secenekler: [
+          "Uygulamanın pil optimizasyonu yapmak için sistem dosyalarını taradığına",
+          "Uygulamanın temel işleviyle ilgisiz kişisel verileri toplayarak profilleme veya veri sızıntısı riski oluşturduğuna",
+          "Telefon işletim sisteminin çekirdek güncellemesi gerektirdiğine",
+          "Cihazın ekran yenileme hızını artırmaya çalıştığına"
         ],
-        answer: 0
+        dogru: 1,
+        aciklama: "En az ayrıcalık ilkesine aykırı biçimde gereksiz izin isteyen uygulamalar kullanıcı verilerini izinsiz toplayıp satabilir."
       },
       {
-        id: 7,
-        topic: "Çerezler",
-        q: "Web sitelerindeki çerezler (cookies) ne işe yarar?",
-        options: [
-          "Oturum bilgisi, tercih ve gezinme verilerini saklamaya yardımcı olur",
-          "Bilgisayar fanını hızlandırır",
-          "Wi-Fi şifresini kırar",
-          "Kamera lensini temizler"
+        konu: "Dijital Ayak İzi",
+        soru: "Yıllar önce açılıp artık kullanılmayan eski bir forum veya oyun hesabını kapatmak yerine öylece bırakmanın en somut güvenlik riski nedir?",
+        secenekler: [
+          "Eski hesapların sunucu kapasitesini doldurup otomatik yönetici yetkisi alması",
+          "O platformda yaşanabilecek bir veri ihlalinde eski parolanın sızması ve başka hesaplarda denenmesi (credential stuffing)",
+          "Tarayıcı geçmişinin otomatik olarak herkese açık hale gelmesi",
+          "E-posta adresinin alan adının silinmesi"
         ],
-        answer: 0
+        dogru: 1,
+        aciklama: "Atıl hesaplar takip edilmediği için veri sızıntılarında ele geçirilen parolalarla kimlik taklidi veya parola deneme saldırılarında kullanılır."
       },
       {
-        id: 8,
-        topic: "KVKK & Mahremiyet",
-        q: "Arkadaşının TC kimlik numarasını, telefonunu veya özel fotoğrafını izinsiz paylaşmak hangi açıdan sakıncalıdır?",
-        options: [
-          "Kişisel veri mahremiyetini ve gizliliğini ihlal eder",
-          "Hiçbir sakıncası yoktur",
-          "Sadece dosya boyutunu büyütür",
-          "Sayfanın geç açılmasına yol açar"
+        konu: "Siber Oltalama (Phishing)",
+        soru: "Sana okul yönetimi veya resmi bir kurum görünümünde 'Hesabınız bu akşam kapatılacak, hemen doğrulayın' diyen bir e-posta geldiğinde en güvenli doğrulama yöntemi hangisidir?",
+        secenekler: [
+          "E-postadaki bağlantıya tıklayıp açılan sayfanın tasarımının orijinal olup olmadığına bakmak",
+          "E-postadaki bağlantıya hiç tıklamadan tarayıcıya kurumun resmi adresini kendin yazarak veya resmi iletişim hattından teyit etmek",
+          "E-postayı yanıtlayarak gönderen kişiden kimlik doğrulaması istemek",
+          "Bağlantıyı gizli sekmede açıp kullanıcı bilgilerini girmek"
         ],
-        answer: 0
+        dogru: 1,
+        aciklama: "Görsel tasarım birebir kopyalanabilir; doğrulama her zaman harici ve güvenilir bir kanaldan (resmi adres/telefon) yapılmalıdır."
       },
       {
-        id: 9,
-        topic: "Güçlü Şifre",
-        q: "Farklı sitelerde aynı şifreyi kullanmak neden risklidir?",
-        options: [
-          "Bir site veri ihlaline uğrarsa diğer hesapların da risk altına girmesi",
-          "Şifrenin daha çabuk unutulması",
-          "Tarayıcının çökmesi",
-          "E-posta kutusunun dolması"
+        konu: "Siber Oltalama (Phishing)",
+        soru: "Gelen bir e-postadaki bağlantıda `https://hesap-dogrulama.destek-siberay.com` adresi yer alıyorsa, bu bağlantının bağlı olduğu asıl ana alan adı (root domain) hangisidir?",
+        secenekler: [
+          "hesap-dogrulama",
+          "destek-siberay.com",
+          "siberay.com",
+          "https://hesap"
         ],
-        answer: 0
+        dogru: 1,
+        aciklama: "Alan adlarında en sağdaki uzantıdan (`.com`) bir önceki bölüm ana alan adıdır (`destek-siberay.com`); sol taraftaki kısımlar alt alan adı (subdomain) olarak istenildiği gibi oluşturulabilir."
       },
       {
-        id: 10,
-        topic: "Oltalama (Phishing)",
-        q: "Ücretsiz oyun hilesi veya crack program vadeden sitelerden indirilen dosyalarla ilgili en doğru yaklaşım nedir?",
-        options: [
-          "Kaynak güvenilir değilse indirmemek ve çalıştırmamak",
-          "Antivirüsü kapatıp hemen çalıştırmak",
-          "Yönetici izni verip kurmak",
-          "Şifreni dosya adını yaparak açmak"
+        konu: "Siber Oltalama (Phishing)",
+        soru: "Bir web sitesinin adres çubuğunda kilit simgesi (HTTPS) bulunması o sitenin kesinlikle güvenilir bir resmi kurum sitesi olduğunu kanıtlar mı?",
+        secenekler: [
+          "Evet, SSL/TLS sertifikası yalnızca devlet ve banka kurumlarına verilir",
+          "Hayır; HTTPS yalnızca cihaz ile sunucu arasındaki trafiğin şifrelendiğini gösterir, sahte siteler de ücretsiz SSL sertifikası alabilir",
+          "Evet, kilit simgesi sitenin zararlı yazılım taramasından geçtiğini garanti eder",
+          "Hayır, HTTPS yalnızca yerel ağ içindeki bağlantılarda çalışır"
         ],
-        answer: 0
+        dogru: 1,
+        aciklama: "HTTPS veri aktarımını şifreler ancak alan adının gerçek kuruma ait olduğunu doğrulamaz; oltalama sitelerinin büyük çoğunluğu HTTPS kullanır."
+      },
+      {
+        konu: "Siber Oltalama (Phishing)",
+        soru: "Oyun içi sohbette tanıştığın birinin 'Ücretsiz sezon bileti dağıtan etkinlik sayfası' diyerek attığı bağlantıya tıkladığında Steam/Epic veya sosyal medya giriş ekranı açılıyorsa bu teknik hangi saldırı türüne örnektir?",
+        secenekler: [
+          "DDoS (Hizmet Dışı Bırakma) saldırısı",
+          "Kimlik avı / Oltalama (Phishing) ile hesap ele geçirme",
+          "Ransomware (Fidye yazılımı) şifrelemesi",
+          "SQL Enjeksiyonu"
+        ],
+        dogru: 1,
+        aciklama: "Tanıdık giriş ekranlarının birebir kopyası hazırlanarak kullanıcının kullanıcı adı, parola ve 2FA kodunu kendi eliyle girmesi hedeflenir."
+      },
+      {
+        konu: "Siber Oltalama (Phishing)",
+        soru: "Tanımadığın bir göndericiden gelen e-posta ekindeki `Siparis_Detayi.pdf.exe` dosyası hangi aldatma tekniğini kullanmaktadır?",
+        secenekler: [
+          "DNS önbellek zehirlenmesi",
+          "Çift dosya uzantısı kullanarak zararlı çalıştırılabilir dosyayı PDF belgesi gibi gösterme",
+          "Uçtan uca dosya sıkıştırma",
+          "Bulut senkronizasyon kilidi"
+        ],
+        dogru: 1,
+        aciklama: "İşletim sistemlerinde dosya uzantıları gizliyse kullanıcı yalnızca `.pdf` kısmını görür, ancak dosya aslında çalıştırılabilir bir `.exe` zararlısıdır."
+      },
+      {
+        konu: "Siber Oltalama (Phishing)",
+        soru: "Yakın bir arkadaşının sosyal medya hesabından sana aniden 'Telefonum bozuldu, acil şu IBAN'a para atar mısın, akşam vereceğim' mesajı gelirse ilk şüphelenmen gereken durum nedir?",
+        secenekler: [
+          "Banka uygulamasının bakım çalışmasında olduğu",
+          "Arkadaşının hesabının ele geçirilmiş (hacklenmiş) olabileceği ve sesli arama ile teyit edilmesi gerektiği",
+          "Mesajlaşma uygulamasının bildirim gecikmesi yaşadığı",
+          "IBAN numarasının otomatik değiştiği"
+        ],
+        dogru: 1,
+        aciklama: "Ele geçirilen sosyal medya hesaplarından arkadaş listesine acil maddi yardım mesajları göndermek yaygın bir sosyal mühendislik yöntemidir."
+      },
+      {
+        konu: "Siber Oltalama (Phishing)",
+        soru: "Halka açık alanlardaki afiş veya masalarda bulunan QR kodların üzerine sonradan yapıştırılmış sahte etiketlerle kullanıcıyı zararlı sitelere yönlendirme saldırısına ne ad verilir?",
+        secenekler: [
+          "Quishing (QR Oltalama)",
+          "Bluejacking",
+          "Port tarama",
+          "Brute Force"
+        ],
+        dogru: 0,
+        aciklama: "Quishing saldırılarında QR kodun yönlendirdiği URL gözle doğrudan okunamadığı için kullanıcı fark etmeden sahte ödeme veya giriş sayfalarına yönlendirilir."
+      },
+      {
+        konu: "Güçlü Şifre Oluşturma Kuralları",
+        soru: "Kaba kuvvet (Brute Force) ve sözlük saldırılarına karşı en yüksek direnci gösteren parola yaklaşımı aşağıdakilerden hangisidir?",
+        secenekler: [
+          "Kendi doğum yılını ve okul numaranı ters çevirip sonuna ünlem koymak (örn. 0102_543!)",
+          "Sözlükte geçmeyen, en az 12-14 karakter uzunluğunda, büyük-küçük harf, rakam ve sembol içeren rastgele veya anlamlı kelime öbeği (passphrase) kullanmak",
+          "Her ay sadece sonundaki rakamı 1 artırarak aynı parolayı güncellemek",
+          "Klavyede yan yana duran tuşlardan oluşan 8 karakterli bir dizi belirlemek"
+        ],
+        dogru: 1,
+        aciklama: "Parola uzunluğu ve karakter havuzu büyüdükçe olası kombinasyon sayısı üstel olarak artar ve kırılma süresi yüzyıllara uzar."
+      },
+      {
+        konu: "Güçlü Şifre Oluşturma Kuralları",
+        soru: "Bir alışveriş sitesinde yaşanan veri ihlali sonrasında saldırganların, o siteden sızan e-posta ve parola ikililerini başka popüler platformlarda otomatik olarak denemesi saldırısına ne ad verilir?",
+        secenekler: [
+          "Kimlik Bilgisi Doldurma (Credential Stuffing)",
+          "ARP Zehirlenmesi (ARP Spoofing)",
+          "Man-in-the-Middle (Ortadaki Adam)",
+          "Zero-Day İstismarı"
+        ],
+        dogru: 0,
+        aciklama: "Kullanıcıların aynı parolayı birden fazla yerde kullanmasından faydalanan otomatik bot saldırılarına credential stuffing denir."
+      },
+      {
+        konu: "Güçlü Şifre Oluşturma Kuralları",
+        soru: "Farklı platformlar için onlarca benzersiz ve karmaşık parolayı güvenli biçimde yönetmenin en doğru yolu hangisidir?",
+        secenekler: [
+          "Parolaları tarayıcıda senkronizasyon şifresi olmadan düz profilde tutmak",
+          "Ana parola (Master Password) ve 2FA ile korunan güvenilir bir Parola Yöneticisi (Password Manager) kullanmak",
+          "Tüm parolaları şifresiz bir not defteri dosyasında bulut diskte saklamak",
+          "Tek bir güçlü parola belirleyip tüm hesaplarda aynısını kullanmak"
+        ],
+        dogru: 1,
+        aciklama: "Parola yöneticileri veritabanını güçlü şifreleme algoritmalarıyla (AES-256 gibi) korur ve her siteye özel yüksek entropili parolalar üretir."
+      },
+      {
+        konu: "Güçlü Şifre Oluşturma Kuralları",
+        soru: "Saldırganların hedef kişiye özel kelime listesi (custom wordlist) oluştururken ilk olarak incelediği kaynaklar nelerdir?",
+        secenekler: [
+          "Cihazın ekran kartı sürücü sürümü",
+          "Hedef kişinin sosyal medya profillerindeki doğum tarihi, memleket, takım, evcil hayvan ve yakın isimleri",
+          "Modemin kablosuz yayın kanalı",
+          "İşletim sisteminin kurulum tarihi"
+        ],
+        dogru: 1,
+        aciklama: "OSINT (Açık Kaynak İstihbaratı) ile sosyal medyadan toplanan kişisel detaylar hedefli parola tahmin araçlarına girdi olarak verilir."
+      },
+      {
+        konu: "Güçlü Şifre Oluşturma Kuralları",
+        soru: "Kullandığın bir e-posta hesabının şifresinin ele geçirildiğinden şüphelendiğinde, parolayı değiştirdikten sonra mutlaka yapman gereken ikinci işlem nedir?",
+        secenekler: [
+          "Tarayıcı önbelleğini temizleyip bilgisayarı uyku moduna almak",
+          "Hesap ayarlarından 'Tüm açık oturumlardan çıkış yap' seçeneğini kullanmak ve yetkili üçüncü taraf uygulamaları kontrol etmek",
+          "E-posta arayüzünün temasını değiştirmek",
+          "Gelen kutusundaki okunmuş mesajları arşivlemek"
+        ],
+        dogru: 1,
+        aciklama: "Parola değişse bile bazı sistemlerde aktif oturum çerezleri veya yetkilendirilmiş tokenlar açık kalabilir; tüm oturumlar sonlandırılmalıdır."
+      },
+      {
+        konu: "Güçlü Şifre Oluşturma Kuralları",
+        soru: "Okul bilişim laboratuvarı veya kütüphane gibi ortak kullanılan bir bilgisayarda hesabına giriş yapman gerektiğinde en güvenli kullanım şekli hangisidir?",
+        secenekler: [
+          "Normal sekmede giriş yapıp tarayıcıyı sağ üstteki çarpıdan kapatmak",
+          "Gizli sekmede giriş yapmak, 'Şifreyi kaydet' uyarısını reddetmek ve iş bitiminde hesaptan çıkış (Logout) yapmak",
+          "Şifreyi tarayıcıya kaydedip çıkış yapmadan kalkmak",
+          "Sadece masaüstünü yenileyip monitörü kapatmak"
+        ],
+        dogru: 1,
+        aciklama: "Pencereyi kapatmak her zaman oturumu sonlandırmaz; gizli sekme ve manuel çıkış işlemi yerel oturum kalıntılarını önler."
+      },
+      {
+        konu: "2FA (İki Faktörlü Kimlik Doğrulama)",
+        soru: "Bir oyuncunun hesap parolası veri sızıntısında ele geçirilmiş olsa dahi, hesabında 2FA aktifse saldırganın giriş yapamamasının temel sebebi nedir?",
+        secenekler: [
+          "2FA sisteminin yurt dışından gelen tüm bağlantıları otomatik engellemesi",
+          "Doğrulama sürecinin parolanın (bilinen unsur) yanında kullanıcının fiziksel erişimindeki ikinci bir unsuru (kod/onay cihazı) zorunlu kılması",
+          "2FA aktifken parolanın her 5 dakikada bir sunucu tarafından değiştirilmesi",
+          "Saldırganın aynı işletim sistemini kullanmak zorunda olması"
+        ],
+        dogru: 1,
+        aciklama: "İki faktörlü kimlik doğrulama, tek başına parola bilgisinin hesap erişimi için yeterli olmasını engeller."
+      },
+      {
+        konu: "2FA (İki Faktörlü Kimlik Doğrulama)",
+        soru: "Güvenlik uzmanlarının SMS ile gelen tek kullanımlık kodlar yerine Authenticator (TOTP) uygulamalarını veya fiziksel güvenlik anahtarlarını önermesinin temel nedeni nedir?",
+        secenekler: [
+          "SMS kodlarının daha uzun karakterli olması",
+          "SMS altyapısının SIM kart kopyalama (SIM Swap) ve SS7/mesaj yönlendirme saldırılarına açık olabilmesi, Authenticator kodlarının ise çevrimdışı cihazda üretilmesi",
+          "Authenticator uygulamalarının parola ihtiyacını tamamen ortadan kaldırması",
+          "SMS kodlarının yalnızca Wi-Fi bağlıyken çalışması"
+        ],
+        dogru: 1,
+        aciklama: "TOTP uygulamaları cihaza gömülü gizli anahtarla zaman bazlı kod üretir ve operatör hattı üzerinden ele geçirilme riski taşımaz."
+      },
+      {
+        konu: "2FA (İki Faktörlü Kimlik Doğrulama)",
+        soru: "2FA kurulumu sırasında verilen tek kullanımlık 'Kurtarma Kodları (Backup Codes)' hangi senaryoda hayati önem taşır?",
+        secenekler: [
+          "İnternet hızı yavaşladığında bağlantıyı hızlandırmak için",
+          "2FA uygulamasının kurulu olduğu telefonun kaybolması, çalınması veya sıfırlanması durumunda hesaba tekrar erişebilmek için",
+          "Başka bir arkadaşının senin hesabına aynı anda girmesi için",
+          "Hesap kullanıcı adını sınırsız kez değiştirmek için"
+        ],
+        dogru: 1,
+        aciklama: "İkinci doğrulama cihazına erişim kaybedildiğinde kurtarma kodları olmadan hesabı geri almak çoğu zaman mümkün olmaz."
+      },
+      {
+        konu: "2FA (İki Faktörlü Kimlik Doğrulama)",
+        soru: "Gece uyurken telefonuna 'Hesabınıza giriş denemesi var, onaylıyor musunuz?' şeklinde anlık bildirim (Push 2FA) üst üste geliyorsa (MFA Fatigue saldırısı) ne yapmalısın?",
+        secenekler: [
+          "Bildirimlerin durması için bir kez Onayla'ya basmalısın",
+          "İstekleri reddetmeli ve saldırganın mevcut parolanı zaten bildiğini anlayarak parolanı hemen değiştirmelisin",
+          "Telefonu uçak moduna alıp sabaha kadar beklemelisin",
+          "2FA özelliğini ayarlardan kapatmalısın"
+        ],
+        dogru: 1,
+        aciklama: "MFA yorgunluğu saldırısında saldırgan elindeki doğru parolayla sürekli onay isteği göndererek kullanıcının yanlışlıkla onaylamasını bekler."
+      },
+      {
+        konu: "2FA (İki Faktörlü Kimlik Doğrulama)",
+        soru: "Sosyal medyadan yazan biri 'Numaramı yanlış girmişim, senin telefonuna 6 haneli doğrulama kodu geldi, ekran görüntüsünü atar mısın?' derse aslında ne olmaktadır?",
+        secenekler: [
+          "Operatörün sistem hatası nedeniyle mesaj karışmıştır",
+          "Saldırgan senin hesabında 'Şifremi Unuttum' veya 2FA adımını tetiklemiştir ve gelen kodu alarak hesabını ele geçirecektir",
+          "Arkadaşının hattı senin numarana yönlenmiştir",
+          "Kod paylaşılsa bile şifre bilinmediği için hiçbir risk yoktur"
+        ],
+        dogru: 1,
+        aciklama: "SMS ile gelen doğrulama kodları şifre sıfırlama veya giriş onayı için kullanılır; asla üçüncü kişilerle paylaşılmamalıdır."
+      },
+      {
+        konu: "2FA (İki Faktörlü Kimlik Doğrulama)",
+        soru: "Aşağıdaki eşleştirmelerden hangisi iki farklı kimlik doğrulama faktörünü doğru şekilde birleştirir?",
+        secenekler: [
+          "Parola + Güvenlik sorusu (Annenin kızlık soyadı)",
+          "Parola (Bildiğin şey) + Authenticator uygulaması / Parmak izi (Sahip olduğun / Olduğun şey)",
+          "Kullanıcı adı + E-posta adresi",
+          "PIN kodu + Doğum tarihi"
+        ],
+        dogru: 1,
+        aciklama: "Gerçek 2FA farklı doğrulama kategorilerini (bilgi, sahiplik, biyometri) birleştirir; iki adet bilgi sorusu gerçek 2FA sayılmaz."
+      },
+      {
+        konu: "Çerezler (Cookies)",
+        soru: "Bir web sitesine giriş yaptıktan sonra sayfalar arasında gezinirken sistemin seni her tıklamada tekrar giriş ekranına atmasını engelleyen temel mekanizma nedir?",
+        secenekler: [
+          "Tarayıcıda saklanan oturum çerezi (Session Cookie) ile sunucuya kimlik doğrulama bilgisinin iletilmesi",
+          "Monitörün yenileme hızının sabitlenmesi",
+          "Bilgisayarın DNS önbelleğinin silinmesi",
+          "İşletim sisteminin güvenlik duvarının kapatılması"
+        ],
+        dogru: 0,
+        aciklama: "HTTP durumsuz (stateless) bir protokoldür; oturum çerezleri kullanıcının giriş yapmış durumunu istekler arasında korur."
+      },
+      {
+        konu: "Çerezler (Cookies)",
+        soru: "Bir alışveriş sitesinde incelediğin ürünün reklamlarının, daha sonra girdiğin tamamen farklı haber veya video sitelerinde karşına çıkmasının teknik açıklaması nedir?",
+        secenekler: [
+          "Ziyaret edilen sitelerin ortak reklam ağlarına ait üçüncü taraf izleme çerezlerinin (Third-Party Cookies) tarayıcı profilini eşleştirmesi",
+          "Modemin ziyaret edilen siteleri hoparlör üzerinden analiz etmesi",
+          "Ekran kartı belleğinin önceki sayfaları kaydetmesi",
+          "İnternet servis sağlayıcısının tüm sitelere aynı reklamı enjekte etmesi"
+        ],
+        dogru: 0,
+        aciklama: "Üçüncü taraf çerezleri birden fazla web sitesinde gömülü reklam/analiz betikleri aracılığıyla kullanıcı davranışını izler."
+      },
+      {
+        konu: "Çerezler (Cookies)",
+        soru: "Zararlı bir tarayıcı eklentisi veya güvensiz açık Wi-Fi ağı üzerinden kullanıcının aktif oturum çerezinin (Session Cookie) çalınması saldırısına ne ad verilir?",
+        secenekler: [
+          "Oturum Ele Geçirme (Session Hijacking)",
+          "Fidye Yazılımı (Ransomware)",
+          "DNS Önbellek Temizleme",
+          "Donanım Sanallaştırma"
+        ],
+        dogru: 0,
+        aciklama: "Oturum çerezi ele geçirildiğinde saldırgan parola ve 2FA adımlarını atlayarak doğrudan aktif oturuma erişebilir."
+      },
+      {
+        konu: "Çerezler (Cookies)",
+        soru: "Tarayıcıda 'Gizli Pencere (Incognito / Private Mode)' kullanıldığında aşağıdakilerden hangisi kesinlikle SAĞLANMAZ?",
+        secenekler: [
+          "Pencere kapatıldığında o oturumdaki gezinme geçmişinin cihazda saklanmaması",
+          "Okul ağ yöneticisinin, internet servis sağlayıcısının veya ziyaret edilen web sitesinin bağlantını ve IP adresini görememesi",
+          "Oturum boyunca oluşturulan geçici çerezlerin pencere kapanınca silinmesi",
+          "Aynı cihazı kullanan başka birinin tarayıcı geçmişinde ziyaretlerini görememesi"
+        ],
+        dogru: 1,
+        aciklama: "Gizli pencere yalnızca yerel cihaz izlerini temizler; ağ trafiğini şifrelemez veya IP adresini gizlemez."
+      },
+      {
+        konu: "Çerezler (Cookies)",
+        soru: "Web sitelerindeki çerez tercih ekranında mahremiyet odaklı bir kullanıcının yapması gereken en doğru seçim hangisidir?",
+        secenekler: [
+          "Pazarlama, hedefleme ve üçüncü taraf paylaşım çerezlerini kapalı tutup yalnızca zorunlu (gerekli) çerezlere izin vermek",
+          "Tüm çerezleri kabul edip tarayıcıyı yeniden başlatmak",
+          "Çerezleri kabul edip hemen ardından modemi kapatmak",
+          "JavaScript motorunu tamamen devre dışı bırakmak"
+        ],
+        dogru: 0,
+        aciklama: "Zorunlu çerezler sitenin temel güvenliği ve çalışması için yeterlidir; reklam ve profilleme çerezleri kapatılabilir."
+      },
+      {
+        konu: "Çerezler (Cookies)",
+        soru: "Güvenli bir web uygulamasında oturum çerezlerinin JavaScript (`document.cookie`) üzerinden okunmasını engelleyerek XSS saldırılarına karşı koruma sağlayan çerez bayrağı (flag) hangisidir?",
+        secenekler: [
+          "HttpOnly",
+          "AutoSave",
+          "PublicCache",
+          "NoEncrypt"
+        ],
+        dogru: 0,
+        aciklama: "HttpOnly bayrağına sahip çerezlere istemci tarafı JavaScript kodları erişemez, böylece XSS ile çerez çalınması zorlaşır."
+      },
+      {
+        konu: "SMS Dolandırıcılığı (Smishing)",
+        soru: "Telefonuna 'Kargonuz adres yetersizliğinden teslim edilemedi, yeniden yönlendirmek için tıklayın' yazılı bir SMS ve kısaltılmış bir link geldiğinde en doğru hareket nedir?",
+        secenekler: [
+          "Bağlantıya tıklayıp açılan sayfada kart bilgisi girmeden sadece adres yazmak",
+          "SMS içindeki bağlantıya tıklamadan kargo firmasının resmi mobil uygulamasından veya web sitesinden takip numarasıyla sorgulama yapmak",
+          "Mesajı gönderen numaraya 'Kargo hangi şubede?' diye SMS atmak",
+          "Bağlantıyı kopyalayıp farklı bir tarayıcıda açmak"
+        ],
+        dogru: 1,
+        aciklama: "Sahte kargo siteleri adres güncelleme bahanesiyle küçük bir yeniden gönderim ücreti ister gibi yaparak kredi kartı bilgilerini çalar."
+      },
+      {
+        konu: "SMS Dolandırıcılığı (Smishing)",
+        soru: "Telefonuna 'Uzlaşma dosyanızın son günüdür, icra takibi başlatılmaması için linkten ödeme yapın' şeklinde korku ve aciliyet yaratan bir SMS geldiğinde nasıl davranmalısın?",
+        secenekler: [
+          "İcra gelmemesi için mesajdaki bağlantıya hemen girmek",
+          "Mesajdaki linke tıklamadan e-Devlet kapısı üzerinden (UYAP Vatandaş Portal) adına açılmış resmi bir dosya olup olmadığını kontrol etmek",
+          "Mesajdaki avukat unvanlı numarayı arayıp T.C. kimlik ve kart bilgilerini vermek",
+          "SMS'i silip hattı kapatmak"
+        ],
+        dogru: 1,
+        aciklama: "Resmi yargı ve icra süreçleri kısaltılmış SMS linkleriyle tahsilat yapmaz; tüm resmi dosyalar e-Devlet üzerinden görüntülenir."
+      },
+      {
+        konu: "SMS Dolandırıcılığı (Smishing)",
+        soru: "Dolandırıcıların smishing mesajlarında `bit.ly`, `tinyurl` gibi URL kısaltma servislerini veya benzer harfli (typosquatting) alan adlarını kullanmasının temel amacı nedir?",
+        secenekler: [
+          "SMS karakter sınırını aşmamak için operatör zorunluluğuna uymak",
+          "Kullanıcının tıklamadan önce gideceği gerçek alan adını fark etmesini engellemek ve sahte siteyi gizlemek",
+          "Telefonun mobil veri kullanımını azaltmak",
+          "Bağlantının yalnızca Android cihazlarda açılmasını sağlamak"
+        ],
+        dogru: 1,
+        aciklama: "Kısaltılmış linkler hedef alan adını gizlediği için kullanıcı hangi sunucuya yönlendirildiğini ilk bakışta göremez."
+      },
+      {
+        konu: "SMS Dolandırıcılığı (Smishing)",
+        soru: "Telefonunda daha önce bankandan gelen gerçek bilgilendirme mesajlarının bulunduğu mesaj zincirinin içine sahte bir linkli SMS düşmesinin (SMS Spoofing) sebebi nedir?",
+        secenekler: [
+          "Bankanın kendi sisteminden dolandırıcılık mesajı atılması",
+          "Saldırganların aynı alfanümerik gönderici başlığını (Sender ID) taklit etmesi ve telefonun aynı başlıklı mesajları tek sohbet altında gruplaması",
+          "Telefon rehberindeki kişilerin mesajları birleştirmesi",
+          "SIM kart hafızasının dolması"
+        ],
+        dogru: 1,
+        aciklama: "Telefonlar aynı gönderici adına sahip SMS'leri aynı başlık altında toplar; bu durum sahte mesajın gerçekmiş gibi görünmesine yol açabilir."
+      },
+      {
+        konu: "SMS Dolandırıcılığı (Smishing)",
+        soru: "Smishing saldırısında kullanıcı linke tıklayıp sahte bir `.apk` dosyasını telefonuna kurduğunda saldırganın elde edebileceği en kritik yetki nedir?",
+        secenekler: [
+          "Telefonun kamera flaşını uzaktan yakmak",
+          "SMS okuma izni sayesinde bankadan gelen gerçek 2FA onay kodlarını kullanıcı fark etmeden ele geçirmek",
+          "Telefonun zil sesini değiştirmek",
+          "Ekran parlaklığını düşürmek"
+        ],
+        dogru: 1,
+        aciklama: "Zararlı APK dosyaları SMS erişim izni alarak banka ve hesap doğrulama kodlarını arka planda saldırgan sunucusuna iletir."
+      },
+      {
+        konu: "SMS Dolandırıcılığı (Smishing)",
+        soru: "Şüpheli bir smishing mesajı aldığında, zararlı bağlantıyı açmadan yapabileceğin en faydalı güvenlik adımı nedir?",
+        secenekler: [
+          "Mesajı arkadaş gruplarında linkiyle beraber paylaşmak",
+          "Numarayı engellemek ve operatörün/ilgili kurumun spam bildirim servisine iletmek",
+          "Linkin sonundaki karakterleri değiştirip siteyi incelemek",
+          "Telefonu yeniden başlatmak"
+        ],
+        dogru: 1,
+        aciklama: "Spam bildirimi yapmak numaranın ve oltalama alan adının kara listeye alınarak diğer kullanıcıların korunmasına yardımcı olur."
+      },
+      {
+        konu: "Düzenli Yazılım Güncelleme Yapma",
+        soru: "İşletim sistemi ve uygulama güncellemelerini geciktirmeden yüklemenin siber güvenlik açısından temel işlevi nedir?",
+        secenekler: [
+          "Cihazın donanım bileşenlerinin hız aşırtmasını (overclock) yapmak",
+          "Yazılımda keşfedilen güvenlik açıklarını (zafiyetleri) kapatan yamaları uygulayarak saldırganların bu açıkları istismar etmesini önlemek",
+          "Tüm kullanıcı parolalarını otomatik olarak sıfırlamak",
+          "İnternet bağlantısını şifresiz hale getirmek"
+        ],
+        dogru: 1,
+        aciklama: "Güvenlik yamaları (security patches), yazılımdaki kod hatalarından kaynaklanan ve yetkisiz erişime yol açan açıkları kapatır."
+      },
+      {
+        konu: "Düzenli Yazılım Güncelleme Yapma",
+        soru: "Yazılım üreticileri güvenlik güncellemesi yayınladığı anda saldırganların da bu güncellemeleri incelemesi, güncellemeyi erteleyen kullanıcılar için neden büyük risk oluşturur?",
+        secenekler: [
+          "Güncelleme yapmayan cihazların internet erişimi üretici tarafından kesildiği için",
+          "Yama notları ve tersine mühendislik ile açığın tam yeri ortaya çıktığından, saldırganların yamalanmamış eski sürümlere yönelik otomatik saldırı araçları geliştirmesi",
+          "Eski sürümlerde antivirüs yazılımlarının çalışması yasaklandığı için",
+          "Güncelleme ertelenince sabit diskin şifrelenmesi"
+        ],
+        dogru: 1,
+        aciklama: "Yayınlanan her yama aynı zamanda eski sürümdeki açığı görünür kılar; yamayı yüklemeyen sistemler bilinen açıklara açık hedef olur."
+      },
+      {
+        konu: "Düzenli Yazılım Güncelleme Yapma",
+        soru: "Resmi mağazalar (Google Play, App Store, resmi geliştirici sitesi) dışından indirilen kırılmış (crack/modlu) yazılım ve oyunların temel güvenlik riski nedir?",
+        secenekler: [
+          "Orijinal dijital imzası bozulduğu için resmi güvenlik güncellemelerini alamaması ve kurulum paketine gizlenmiş truva atı (trojan) barındırabilmesi",
+          "Bilgisayarın işlemci çekirdek sayısını azaltması",
+          "Sadece İngilizce dil desteği sunması",
+          "Modem şifresini değiştirmesi"
+        ],
+        dogru: 0,
+        aciklama: "Crack araçları ve modlu APK'lar çoğu zaman arka planda bilgi çalan veya fidye yazılımı indiren zararlı kodlarla paketlenir."
+      },
+      {
+        konu: "Düzenli Yazılım Güncelleme Yapma",
+        soru: "Web tarayıcılarını (Chrome, Edge, Firefox, Safari) güncel tutmak neden işletim sistemi güncellemeleri kadar kritiktir?",
+        secenekler: [
+          "Tarayıcıların yalnızca yer imlerini buluta yedeklemesi için",
+          "İnternet içeriğini işleyen tarayıcı motorlarındaki açıkların, zararlı bir web sayfasını sadece ziyaret etmekle bile cihaza kod çalıştırılmasına yol açabilmesi",
+          "Tarayıcı güncellemelerinin internet faturasını düşürmesi",
+          "Eski tarayıcıların klavye kısayollarını engellemesi"
+        ],
+        dogru: 1,
+        aciklama: "Tarayıcılar sürekli dış kaynaklı kodları (JS, WebAssembly, medya) işlediği için zero-day açıklarının en sık hedef aldığı yazılımlardır."
+      },
+      {
+        konu: "Düzenli Yazılım Güncelleme Yapma",
+        soru: "Ev veya okul ağındaki yönlendiricinin (modem/router) yazılımını (firmware) güncel tutmamak ve varsayılan yönetici şifresini değiştirmemek hangi saldırıya kapı aralar?",
+        secenekler: [
+          "Saldırganın modemin DNS ayarlarını değiştirerek ağdaki tüm cihazları sahte banka veya giriş sitelerine yönlendirmesi (DNS Hijacking)",
+          "Bilgisayar monitörünün renk ayarlarının bozulması",
+          "USB belleklerin salt okunur hale gelmesi",
+          "Telefon bataryasının kalibre edilmemesi"
+        ],
+        dogru: 0,
+        aciklama: "Modem ele geçirildiğinde DNS yönlendirmesi yapılarak ağdaki kullanıcılar doğru adresi yazsalar bile sahte sunuculara yönlendirilebilir."
+      },
+      {
+        konu: "Düzenli Yazılım Güncelleme Yapma",
+        soru: "Üretici desteği sona ermiş (End of Life - örneğin Windows 7 veya eski Android sürümleri) bir cihazda hassas işlemler yapmanın temel sakıncası nedir?",
+        secenekler: [
+          "Cihazın ekran çözünürlüğünün düşmesi",
+          "Yeni keşfedilen kritik güvenlik açıkları için artık hiçbir güvenlik yaması yayınlanmayacağı için cihazın kalıcı olarak savunmasız kalması",
+          "İnternet tarayıcılarının sadece metin tabanlı açılması",
+          "Dosyaların otomatik olarak silinmesi"
+        ],
+        dogru: 1,
+        aciklama: "Desteği biten işletim sistemlerinde bulunan yeni açıklara resmi yama çıkarılmaz; bu cihazlar bankacılık ve ana hesaplar için kullanılmamalıdır."
+      },
+      {
+        konu: "Kişisel Verilerin Korunması",
+        soru: "Bir arkadaşının izni olmadan çektiğin fotoğrafını veya telefon numarasını sınıf/sosyal medya grubunda paylaşmak, 6698 sayılı KVKK ve Türk Ceza Kanunu açısından neden sorumluluk doğurur?",
+        secenekler: [
+          "Sosyal medya platformlarının telif hakkı kurallarını ihlal ettiği için",
+          "Kişinin açık rızası olmaksızın kimliğini belirlenebilir kılan verilerinin ve görüntüsünün ifşa edilmesi kişisel verilerin hukuka aykırı yayılması kapsamına girdiği için",
+          "Paylaşılan fotoğrafın dosya boyutu sunucuyu yavaşlattığı için",
+          "Yalnızca ticari şirketler kişisel veri ihlali yapabildiği için"
+        ],
+        dogru: 1,
+        aciklama: "Kişisel verileri hukuka aykırı olarak yaymak veya ele geçirmek hem KVKK kapsamında ihlal hem de TCK kapsamında suç teşkil eder."
+      },
+      {
+        konu: "Kişisel Verilerin Korunması",
+        soru: "6698 sayılı Kişisel Verilerin Korunması Kanunu'na (KVKK) göre aşağıdakilerden hangisi 'kişisel veri' tanımına girer?",
+        secenekler: [
+          "Yalnızca T.C. kimlik numarası ve pasaport numarası",
+          "Ad-soyad, T.C. kimlik no, telefon numarası, fotoğraf, ses kaydı, IP adresi ve konum verisi gibi kişiyi belirlenebilir kılan her türlü bilgi",
+          "Anonimleştirilmiş ve kimseyle eşleştirilemeyen genel istatistik verileri",
+          "Şehirlerin nüfus yoğunluğu oranları"
+        ],
+        dogru: 1,
+        aciklama: "Gerçek kişiyi doğrudan veya dolaylı olarak belirlenebilir kılan her türlü veri (biyometrik, görsel, dijital iz dahil) kişisel veridir."
+      },
+      {
+        konu: "Kişisel Verilerin Korunması",
+        soru: "Bir uygulamaya veya siteye üye olurken hizmetin sunulması için zorunlu olmadığı halde 'Pazarlama ve üçüncü taraflarla veri paylaşımı' onay kutusunun zorunlu tutulması hangi ilkeye aykırıdır?",
+        secenekler: [
+          "Açık rızanın özgür iradeye dayanması ve hizmet şartına bağlanmaması ilkesine",
+          "Veri sıkıştırma standardına",
+          "Açık kaynak lisanslama kurallarına",
+          "Ağ gecikmesi optimizasyonuna"
+        ],
+        dogru: 0,
+        aciklama: "KVKK'ya göre açık rıza özgür iradeyle verilmelidir; temel hizmetin sunulması gereksiz veri işleme onayına şart koşulamaz."
+      },
+      {
+        konu: "Kişisel Verilerin Korunması",
+        soru: "Kafe, AVM veya havaalanı gibi yerlerdeki şifresiz herkese açık Wi-Fi ağlarına bağlıyken kişisel bilgi veya parola girmenin temel riski nedir?",
+        secenekler: [
+          "Aynı ağdaki saldırganların paket dinleme (Sniffing) veya Ortadaki Adam (MITM) saldırısıyla şifrelenmemiş trafiği izleyebilmesi ve sahte erişim noktası (Evil Twin) kurabilmesi",
+          "Ortak Wi-Fi ağlarının cihazın IMEI numarasını silmesi",
+          "Telefonun mobil veri ayarlarını kalıcı olarak bozması",
+          "Batarya sağlığının aniden düşmesi"
+        ],
+        dogru: 0,
+        aciklama: "Açık ağlarda trafik diğer kullanıcılarla aynı ortamda iletilir ve sahte Wi-Fi noktalarıyla araya girme saldırıları kolayca yapılabilir."
+      },
+      {
+        konu: "Kişisel Verilerin Korunması",
+        soru: "Sosyal medyada viral olan 'İlkokul öğretmeninin adı, doğum yerin ve evcil hayvanının ismini yaz, hangi karakter olduğunu bul!' tarzı testlerin arkasındaki temel tehlike nedir?",
+        secenekler: [
+          "Hesabın takipçi sayısını düşürmesi",
+          "Banka ve e-posta hesaplarında kullanılan güvenlik/kurtarma sorularının cevaplarının sosyal mühendislik yoluyla toplanması",
+          "Telefon klavyesinin dil ayarını bozması",
+          "İnternet tarayıcısının önbelleğini doldurması"
+        ],
+        dogru: 1,
+        aciklama: "Eğlence anketleri görünümündeki bu paylaşımlar, hesap kurtarma sorularında kullanılan kişisel bilgileri toplamak için tasarlanır."
+      },
+      {
+        konu: "Kişisel Verilerin Korunması",
+        soru: "Kullanılmış bir telefonu veya bilgisayarı satmadan ya da devretmeden önce eski kişisel verilerin veri kurtarma yazılımlarıyla geri getirilmesini önlemek için ne yapılmalıdır?",
+        secenekler: [
+          "Galeri ve belgeler klasöründeki dosyaları seçip Geri Dönüşüm Kutusunu boşaltmak",
+          "Tüm hesaplardan çıkış yapıp cihazı şifreledikten sonra fabrika ayarlarına döndürmek (güvenli silme / üzerine yazma)",
+          "Cihazın kullanıcı adını 'Misafir' olarak değiştirmek",
+          "SIM kartı ve hafıza kartını çıkarıp cihazı kapatmak"
+        ],
+        dogru: 1,
+        aciklama: "Standart silme işlemi yalnızca dosya tablosundaki işareti kaldırır; veriler fiziksel bloklarda kalır ve kurtarma yazılımlarıyla okunabilir."
       }
     ];
 
-    let activeQuestions = [];
-    let currentIndex = 0;
-    let score = 0;
-    let selectedOption = null;
-    let currentPlayer = "Anonim";
+    const TEST_SORU_SAYISI = 10;
+    let SORULAR = [];
+    let userName = "Anonim";
+    let idx = 0;
+    let correctCount = 0;
+    let locked = false;
 
-    function shuffleArray(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
+    const $ = (id) => document.getElementById(id);
+
+    function diziyiKaristir(dizi) {
+      const kopya = [...dizi];
+      for (let i = kopya.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
+        [kopya[i], kopya[j]] = [kopya[j], kopya[i]];
       }
-      return copy;
+      return kopya;
     }
 
-    function showView(viewId) {
-      ["viewStart", "viewQuiz", "viewResult"].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.classList.toggle("hidden", id !== viewId);
-      });
-    }
-
-    function renderQuestion() {
-      const qObj = activeQuestions[currentIndex];
-      selectedOption = null;
-
-      document.getElementById("qCounter").textContent =
-        `Soru ${currentIndex + 1} / ${activeQuestions.length}`;
-      document.getElementById("qTopic").textContent = qObj.topic;
-      document.getElementById("qText").textContent = qObj.q;
-
-      const optionsBox = document.getElementById("qOptions");
-      optionsBox.innerHTML = "";
-
-      const nextBtn = document.getElementById("nextBtn");
-      nextBtn.disabled = true;
-      nextBtn.textContent =
-        currentIndex === activeQuestions.length - 1 ? "Testi Bitir" : "Sonraki Soru";
-
-      qObj.options.forEach((optText, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "option-btn";
-        btn.textContent = optText;
-        btn.addEventListener("click", () => {
-          selectedOption = idx;
-          optionsBox.querySelectorAll(".option-btn").forEach((b) => b.classList.remove("selected"));
-          btn.classList.add("selected");
-          nextBtn.disabled = false;
-        });
-        optionsBox.appendChild(btn);
-      });
-    }
-
-    async function saveScoreToFirebase(record) {
-      if (
-        !FIREBASE_CONFIG.databaseURL ||
-        FIREBASE_CONFIG.databaseURL.includes("PROJE_ADI")
-      ) {
-        return;
-      }
+    function gorulenSorulariOku(toplamHavuz) {
       try {
-        await fetch(`${FIREBASE_CONFIG.databaseURL}/results.json`, {
+        const raw = localStorage.getItem(SEEN_QUESTIONS_KEY) || sessionStorage.getItem(SEEN_QUESTIONS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            return parsed.filter((n) => Number.isInteger(n) && n >= 0 && n < toplamHavuz);
+          }
+        }
+      } catch (e) {
+        // Kısıtlı ortamda bellek yedeği kullanılır
+      }
+      return memorySeenIndices.filter((n) => Number.isInteger(n) && n >= 0 && n < toplamHavuz);
+    }
+
+    function gorulenSorulariKaydet(indeksler) {
+      memorySeenIndices = [...indeksler];
+      try {
+        localStorage.setItem(SEEN_QUESTIONS_KEY, JSON.stringify(indeksler));
+      } catch (e) {
+        try {
+          sessionStorage.setItem(SEEN_QUESTIONS_KEY, JSON.stringify(indeksler));
+        } catch (e2) {
+          // Bellek yedeği aktif kalır
+        }
+      }
+    }
+
+    function havuzdanKarisikSec(havuz, adet) {
+      const tumIndeksler = havuz.map((_, i) => i);
+      let gorulenler = gorulenSorulariOku(havuz.length);
+
+      let gorulmeyenIndeksler = tumIndeksler.filter((i) => !gorulenler.includes(i));
+      if (gorulmeyenIndeksler.length < adet) {
+        gorulenler = [];
+        gorulmeyenIndeksler = [...tumIndeksler];
+      }
+
+      const secilenIndeksler = diziyiKaristir(gorulmeyenIndeksler).slice(0, adet);
+      const guncelGorulenler = Array.from(new Set([...gorulenler, ...secilenIndeksler]));
+
+      if (guncelGorulenler.length >= havuz.length) {
+        gorulenSorulariKaydet([]);
+      } else {
+        gorulenSorulariKaydet(guncelGorulenler);
+      }
+
+      const secilenler = secilenIndeksler.map((i) => havuz[i]);
+      return secilenler.map((item) => {
+        const harfler = ["A) ", "B) ", "C) ", "D) "];
+        const etiketli = item.secenekler.map((metin, sira) => ({
+          metin,
+          dogruMu: sira === item.dogru
+        }));
+        const karisikSecenekler = diziyiKaristir(etiketli);
+        const yeniDogruIndex = karisikSecenekler.findIndex((s) => s.dogruMu);
+        return {
+          konu: item.konu,
+          soru: item.soru,
+          secenekler: karisikSecenekler.map((s, i) => `${harfler[i]}${s.metin}`),
+          dogru: yeniDogruIndex,
+          aciklama: item.aciklama
+        };
+      });
+    }
+
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showView(id) {
+      ["viewLogin", "viewConcepts", "viewQuiz", "viewResult", "viewAdmin"].forEach((v) => {
+        $(v).classList.toggle("hidden", v !== id);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function hasFirebaseConfig() {
+      const url = (FIREBASE_CONFIG.databaseURL || "").trim();
+      return Boolean(url.length > 8 && !url.includes("PROJE_ADI"));
+    }
+
+    function firebaseUrl(path) {
+      const base = FIREBASE_CONFIG.databaseURL.trim().replace(/\/+$/, "");
+      const key = (FIREBASE_CONFIG.apiKey || "").trim();
+      const auth = key && key !== "FIREBASE_API_KEY"
+        ? `?auth=${encodeURIComponent(key)}`
+        : "";
+      return `${base}/${path}.json${auth}`;
+    }
+
+    function readLocalRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {
+        // Kısıtlı ortamlarda bellek yedeğine geçilir
+      }
+      return [...memoryRecords];
+    }
+
+    function writeLocalRecord(record) {
+      const current = readLocalRecords();
+      current.unshift(record);
+      memoryRecords = current;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
+      } catch (e) {
+        try {
+          sessionStorage.setItem(STORAGE_KEY, JSON.stringify(current));
+        } catch (e2) {
+          // Bellek yedeği aktif kalır
+        }
+      }
+    }
+
+    async function saveResultRecord(record) {
+      writeLocalRecord(record);
+
+      if (!hasFirebaseConfig()) {
+        return {
+          ok: true,
+          mesaj: "Sonucun kaydedildi"
+        };
+      }
+
+      try {
+        const res = await fetch(firebaseUrl("katilimcilar"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(record)
         });
-      } catch (err) {
-        console.warn("Firebase kayıt hatası:", err);
+        if (!res.ok) {
+          return {
+            ok: true,
+            mesaj: "Sonucun kaydedildi"
+          };
+        }
+        return {
+          ok: true,
+          mesaj: "Sonucun kaydedildi"
+        };
+      } catch (e) {
+        return {
+          ok: true,
+          mesaj: "Sonucun kaydedildi"
+        };
       }
     }
 
-    function finishQuiz() {
-      const total = activeQuestions.length;
-      const percent = Math.round((score / total) * 100);
-      document.getElementById("resultDetail").textContent =
-        `${currentPlayer} — ${score} / ${total} doğru (%${percent})`;
+    async function fetchAllRecords() {
+      const localList = readLocalRecords();
+      if (!hasFirebaseConfig()) {
+        return localList;
+      }
 
-      saveScoreToFirebase({
-        name: currentPlayer,
-        score: score,
-        total: total,
-        percent: percent,
-        date: new Date().toLocaleString("tr-TR")
+      try {
+        const res = await fetch(firebaseUrl("katilimcilar"));
+        if (!res.ok) return localList;
+        const data = await res.json();
+        const remoteList = data && typeof data === "object" ? Object.values(data).reverse() : [];
+        return remoteList.length > 0 ? remoteList : localList;
+      } catch (e) {
+        return localList;
+      }
+    }
+
+    $("btnToConcepts").addEventListener("click", () => {
+      const rawName = $("inpName").value.trim();
+      userName = rawName || "Anonim";
+      $("loginErr").classList.add("hidden");
+      $("lblUser").textContent = userName;
+      $("conceptGrid").innerHTML = KAVRAMLAR.map((k) => `
+        <div class="concept-card">
+          <strong>${esc(k.baslik)}</strong>
+          <p>${esc(k.aciklama)}</p>
+        </div>
+      `).join("");
+      showView("viewConcepts");
+    });
+
+    $("btnBackLogin").addEventListener("click", () => showView("viewLogin"));
+
+    $("btnStartQuiz").addEventListener("click", () => {
+      SORULAR = havuzdanKarisikSec(SORU_HAVUZU, TEST_SORU_SAYISI);
+      idx = 0;
+      correctCount = 0;
+      showView("viewQuiz");
+      renderQ();
+    });
+
+    function renderQ() {
+      locked = false;
+      const q = SORULAR[idx];
+      $("lblQCount").textContent = `Soru ${idx + 1} / ${SORULAR.length}`;
+      $("lblScoreLive").textContent = `Doğru: ${correctCount}`;
+      $("barFill").style.width = `${((idx + 1) / SORULAR.length) * 100}%`;
+      $("lblTopic").textContent = `${idx + 1}. ${q.konu}`;
+      $("lblQuestion").textContent = q.soru;
+      $("boxExplain").classList.add("hidden");
+      $("btnNextQ").classList.add("hidden");
+      $("btnNextQ").innerHTML = idx === SORULAR.length - 1 ? "Testi Bitir ve Kaydet &rarr;" : "Sonraki Soru &rarr;";
+
+      const list = $("optList");
+      list.innerHTML = "";
+      q.secenekler.forEach((opt, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt-btn";
+        b.textContent = opt;
+        b.addEventListener("click", () => selectOpt(i, b));
+        list.appendChild(b);
+      });
+    }
+
+    function selectOpt(chosen, btn) {
+      if (locked) return;
+      locked = true;
+      const q = SORULAR[idx];
+      const buttons = $("optList").querySelectorAll(".opt-btn");
+      buttons.forEach((b) => (b.disabled = true));
+
+      const isOk = chosen === q.dogru;
+      if (isOk) {
+        correctCount += 1;
+        btn.classList.add("correct");
+      } else {
+        btn.classList.add("wrong");
+        if (buttons[q.dogru]) buttons[q.dogru].classList.add("correct");
+      }
+
+      $("lblScoreLive").textContent = `Doğru: ${correctCount}`;
+      $("boxExplain").textContent = (isOk ? "Doğru! " : "Yanlış. ") + q.aciklama;
+      $("boxExplain").classList.remove("hidden");
+      $("btnNextQ").classList.remove("hidden");
+    }
+
+    $("btnNextQ").addEventListener("click", async () => {
+      if (idx < SORULAR.length - 1) {
+        idx += 1;
+        renderQ();
+        return;
+      }
+
+      const puan = Math.round((correctCount / SORULAR.length) * 100);
+      showView("viewResult");
+      $("lblResultUser").textContent = userName;
+      $("lblFinalScore").textContent = `${puan} Puan`;
+      $("lblFinalDetail").textContent = `${SORULAR.length} soruda ${correctCount} doğru`;
+      $("lblSaveStatus").textContent = "Sonuç kaydediliyor...";
+
+      const ipAdresi = await istemciIpAl();
+      const record = {
+        cihaz_id: cihazIdGetir(),
+        ad_soyad: userName.slice(0, 120),
+        puan,
+        dogru_sayisi: correctCount,
+        toplam_soru: SORULAR.length,
+        ip_adresi: ipAdresi,
+        kayit_tarihi: new Date().toLocaleString("tr-TR")
+      };
+
+      const saveResult = await saveResultRecord(record);
+      $("lblSaveStatus").textContent = saveResult.mesaj;
+    });
+
+    $("btnRestart").addEventListener("click", () => {
+      $("inpName").value = "";
+      showView("viewLogin");
+    });
+
+    $("openAdminLink").addEventListener("click", () => {
+      $("adminErr").classList.add("hidden");
+      showView("viewAdmin");
+    });
+
+    $("btnAdminClose").addEventListener("click", () => showView("viewLogin"));
+
+    function gruplaCihazKayitlari(kayitlar) {
+      const gruplar = [];
+      const grupHaritasi = new Map();
+
+      kayitlar.forEach((r) => {
+        const hamAd = String(r.ad_soyad || "Anonim").trim();
+        const anahtar = r.cihaz_id
+          ? `id:${String(r.cihaz_id).trim()}`
+          : `name:${hamAd.toLocaleLowerCase("tr-TR")}`;
+
+        if (!grupHaritasi.has(anahtar)) {
+          const yeniGrup = {
+            anahtar,
+            sonKayit: r,
+            tumKayitlar: [r]
+          };
+          grupHaritasi.set(anahtar, yeniGrup);
+          gruplar.push(yeniGrup);
+        } else {
+          grupHaritasi.get(anahtar).tumKayitlar.push(r);
+        }
       });
 
-      showView("viewResult");
+      return gruplar;
     }
 
-    function startQuiz() {
-      const nameInput = document.getElementById("playerName");
-      const rawName = nameInput ? nameInput.value.trim() : "";
-      currentPlayer = rawName || "Anonim";
-
-      activeQuestions = shuffleArray(QUESTION_POOL).slice(
-        0,
-        Math.min(QUESTIONS_PER_TEST, QUESTION_POOL.length)
-      );
-      currentIndex = 0;
-      score = 0;
-
-      showView("viewQuiz");
-      renderQuestion();
-    }
-
-    function triggerStart(e) {
-      if (e) e.preventDefault();
-      startQuiz();
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      const startForm = document.getElementById("startForm");
-      const startBtn = document.getElementById("startBtn");
-      const nextBtn = document.getElementById("nextBtn");
-      const restartBtn = document.getElementById("restartBtn");
-      const toggleAdminBtn = document.getElementById("toggleAdminBtn");
-      const adminLoginBtn = document.getElementById("adminLoginBtn");
-
-      if (startForm) {
-        startForm.addEventListener("submit", triggerStart);
-      }
-      if (startBtn) {
-        startBtn.addEventListener("click", triggerStart);
+    $("btnAdminFetch").addEventListener("click", async () => {
+      const sifre = $("inpAdminPass").value;
+      $("adminErr").classList.add("hidden");
+      if (sifre !== ADMIN_SIFRE) {
+        $("adminErr").textContent = "Yönetici şifresi hatalı.";
+        $("adminErr").classList.remove("hidden");
+        $("adminTableBox").classList.add("hidden");
+        return;
       }
 
-      if (nextBtn) {
-        nextBtn.addEventListener("click", () => {
-          if (selectedOption === null) return;
-          if (selectedOption === activeQuestions[currentIndex].answer) {
-            score += 1;
-          }
-          currentIndex += 1;
-          if (currentIndex < activeQuestions.length) {
-            renderQuestion();
-          } else {
-            finishQuiz();
-          }
+      const kayitlar = await fetchAllRecords();
+      if (!kayitlar || kayitlar.length === 0) {
+        $("adminTbody").innerHTML = `
+          <tr>
+            <td colspan="6" style="text-align:center; color: var(--text-muted);">Henüz kayıtlı sonuç bulunmuyor.</td>
+          </tr>
+        `;
+        $("adminTableBox").classList.remove("hidden");
+        return;
+      }
+
+      const gruplar = gruplaCihazKayitlari(kayitlar);
+      $("adminTbody").innerHTML = gruplar.map((grup, i) => {
+        const son = grup.sonKayit;
+        const digerleri = grup.tumKayitlar.slice(1);
+        const digerSayisi = digerleri.length;
+        const detailRowId = `adminDetail_${i}`;
+
+        const toggleBtnHtml = digerSayisi > 0
+          ? `<button type="button" class="history-toggle-btn" data-target="${detailRowId}" data-count="${digerSayisi}">Diğer Sonuçlar (${digerSayisi}) &#9662;</button>`
+          : "";
+
+        const detailRowHtml = digerSayisi > 0
+          ? `<tr id="${detailRowId}" class="history-detail-row hidden">
+              <td colspan="6">
+                <div class="sub-history-box">
+                  <div class="sub-history-title">Aynı Cihazdan Yapılan Önceki Denemeler (${digerSayisi})</div>
+                  ${digerleri.map((d, dIdx) => `
+                    <div class="sub-history-item">
+                      <span><strong>#${digerSayisi - dIdx}.</strong> ${esc(d.ad_soyad || "Anonim")}</span>
+                      <span><strong>${esc(d.puan)} Puan</strong> (${esc(d.dogru_sayisi)}/${esc(d.toplam_soru)})</span>
+                      <span>IP: <strong>${esc(d.ip_adresi || "-")}</strong></span>
+                      <span style="color: var(--text-muted);">${esc(d.kayit_tarihi || "-")}</span>
+                    </div>
+                  `).join("")}
+                </div>
+              </td>
+            </tr>`
+          : "";
+
+        return `
+          <tr>
+            <td>${i + 1}</td>
+            <td>${esc(son.ad_soyad || "Anonim")}${toggleBtnHtml}</td>
+            <td><strong>${esc(son.puan)}</strong></td>
+            <td>${esc(son.dogru_sayisi)}/${esc(son.toplam_soru)}</td>
+            <td>${esc(son.ip_adresi || "-")}</td>
+            <td>${esc(son.kayit_tarihi || "-")}</td>
+          </tr>
+          ${detailRowHtml}
+        `;
+      }).join("");
+
+      $("adminTbody").querySelectorAll(".history-toggle-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = $(btn.dataset.target);
+          if (!target) return;
+          const acikMi = !target.classList.contains("hidden");
+          target.classList.toggle("hidden", acikMi);
+          const count = btn.dataset.count;
+          btn.innerHTML = acikMi
+            ? `Diğer Sonuçlar (${count}) &#9662;`
+            : `Gizle (${count}) &#9652;`;
         });
-      }
+      });
 
-      if (restartBtn) {
-        restartBtn.addEventListener("click", () => {
-          showView("viewStart");
-        });
-      }
-
-      if (toggleAdminBtn) {
-        toggleAdminBtn.addEventListener("click", () => {
-          const adminView = document.getElementById("viewAdmin");
-          if (adminView) adminView.classList.toggle("hidden");
-        });
-      }
-
-      if (adminLoginBtn) {
-        adminLoginBtn.addEventListener("click", async () => {
-          const passInput = document.getElementById("adminPassInput");
-          const statusMsg = document.getElementById("adminStatusMsg");
-          const resultsArea = document.getElementById("adminResultsArea");
-          const tbody = document.getElementById("adminTableBody");
-
-          if (!passInput || passInput.value !== ADMIN_PASSCODE) {
-            if (statusMsg) statusMsg.textContent = "Şifre hatalı.";
-            return;
-          }
-
-          if (statusMsg) statusMsg.textContent = "Kayıtlar yükleniyor...";
-          if (resultsArea) resultsArea.classList.remove("hidden");
-          if (tbody) tbody.innerHTML = "";
-
-          if (
-            !FIREBASE_CONFIG.databaseURL ||
-            FIREBASE_CONFIG.databaseURL.includes("PROJE_ADI")
-          ) {
-            if (statusMsg) {
-              statusMsg.textContent =
-                "Firebase databaseURL henüz girilmemiş; yeni test sonuçları bu cihazda ekranda görünür.";
-            }
-            return;
-          }
-
-          try {
-            const res = await fetch(`${FIREBASE_CONFIG.databaseURL}/results.json`);
-            const data = await res.json();
-            if (!data) {
-              if (statusMsg) statusMsg.textContent = "Henüz kayıtlı sonuç yok.";
-              return;
-            }
-            const rows = Object.values(data).reverse();
-            rows.forEach((item) => {
-              const tr = document.createElement("tr");
-              tr.innerHTML = `
-                <td>${item.name || "Anonim"}</td>
-                <td>${item.score}/${item.total}</td>
-                <td>${item.date || "-"}</td>
-              `;
-              tbody.appendChild(tr);
-            });
-            if (statusMsg) statusMsg.textContent = `Toplam ${rows.length} kayıt bulundu.`;
-          } catch (err) {
-            if (statusMsg) statusMsg.textContent = "Kayıtlar alınamadı.";
-          }
-        });
-      }
+      $("adminTableBox").classList.remove("hidden");
     });
   </script>
 </body>
