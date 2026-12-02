@@ -3,192 +3,160 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Siberay • Siber Güvenlik Testi</title>
+  <title>Siberay • Siber Farkındalık Testi</title>
   <style>
     :root {
-      --bg: #080d1a;
-      --card: #10192d;
-      --card-2: #16223c;
-      --border: rgba(148, 163, 184, 0.18);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #22c55e;
+      --bg: #070d19;
+      --card: #0e172a;
+      --card-soft: #13203a;
+      --border: #22355b;
+      --text: #eef4ff;
+      --muted: #9eb0cf;
+      --accent: #22c55e;
+      --accent-2: #38bdf8;
       --danger: #ef4444;
-      --warning: #f59e0b;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     body {
-      min-height: 100vh;
-      background: radial-gradient(circle at top, #132242 0%, var(--bg) 60%);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #10203d 0%, var(--bg) 65%);
       color: var(--text);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 28px 16px 48px;
+      min-height: 100vh;
+      padding: 20px 14px 40px;
+      line-height: 1.5;
     }
 
     .container {
       width: 100%;
-      max-width: 820px;
-    }
-
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: 0.2px;
-    }
-
-    .badge {
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
+      max-width: 720px;
+      margin: 0 auto;
     }
 
     .card {
-      background: rgba(16, 25, 45, 0.92);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .hidden {
+      display: none !important;
     }
 
     h1 {
-      font-size: 1.65rem;
+      font-size: clamp(1.5rem, 4vw, 2rem);
       margin-bottom: 8px;
     }
 
-    .sub {
+    .subtitle {
       color: var(--muted);
-      font-size: 0.96rem;
-      line-height: 1.5;
-      margin-bottom: 20px;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
     }
 
     .topics {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 10px;
-      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
     }
 
     .topic-chip {
-      background: var(--card-2);
+      background: var(--card-soft);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.86rem;
-      color: #e2e8f0;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
     }
 
     .form-group {
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .label-stack {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
       margin-bottom: 8px;
     }
 
     .label-nick {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
     .label-name {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 600;
     }
 
     input[type="text"],
     input[type="password"] {
       width: 100%;
-      background: #0b1324;
-      border: 1px solid rgba(148, 163, 184, 0.28);
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-soft);
       color: var(--text);
-      padding: 13px 14px;
-      border-radius: 12px;
       font-size: 1rem;
       outline: none;
-      transition: border-color 0.2s;
     }
 
     input:focus {
-      border-color: var(--accent);
+      border-color: var(--accent-2);
     }
 
-    button {
-      cursor: pointer;
+    .btn-primary,
+    .btn-secondary {
+      width: 100%;
+      padding: 13px 16px;
       border: none;
       border-radius: 12px;
-      padding: 12px 18px;
-      font-size: 0.96rem;
-      font-weight: 600;
-      transition: transform 0.12s ease, opacity 0.2s ease, background 0.2s ease;
-    }
-
-    button:active {
-      transform: scale(0.98);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
     }
 
     .btn-primary {
-      background: var(--accent);
+      background: linear-gradient(135deg, var(--accent-2), #0284c7);
       color: #04101d;
-      width: 100%;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
     .btn-secondary {
-      background: var(--card-2);
+      background: var(--card-soft);
       color: var(--text);
       border: 1px solid var(--border);
-    }
-
-    .btn-small {
-      padding: 7px 11px;
-      font-size: 0.82rem;
-      border-radius: 9px;
     }
 
     .q-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
       color: var(--muted);
       font-size: 0.9rem;
-      margin-bottom: 12px;
     }
 
     .q-text {
-      font-size: 1.2rem;
+      font-size: 1.08rem;
       font-weight: 600;
-      line-height: 1.5;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .options {
@@ -198,133 +166,108 @@
       margin-bottom: 18px;
     }
 
-    .opt-btn {
+    .option-btn {
       width: 100%;
       text-align: left;
-      background: var(--card-2);
-      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 11px;
       border: 1px solid var(--border);
-      padding: 13px 15px;
-      border-radius: 12px;
-      font-size: 0.96rem;
-      line-height: 1.4;
+      background: var(--card-soft);
+      color: var(--text);
+      font-size: 0.95rem;
+      cursor: pointer;
+      touch-action: manipulation;
     }
 
-    .opt-btn:hover {
-      border-color: var(--accent);
-      background: #1b2a4b;
-    }
-
-    .opt-btn.selected {
-      border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.18);
+    .option-btn.selected {
+      border-color: var(--accent-2);
+      background: #182c52;
     }
 
     .result-box {
-      text-align: center;
-      padding: 28px 16px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
     }
 
     .result-title {
-      font-size: 1.5rem;
+      font-size: 1.15rem;
       font-weight: 700;
-      color: var(--accent-2);
-      margin-bottom: 8px;
+      color: var(--accent);
+      margin-bottom: 6px;
     }
 
     .result-score {
-      color: var(--muted);
-      font-size: 1rem;
+      color: var(--text);
+      font-size: 0.98rem;
     }
 
     .footer-links {
-      margin-top: 22px;
       display: flex;
       justify-content: center;
-      gap: 16px;
-      flex-wrap: wrap;
+      margin-top: 8px;
     }
 
     .link-btn {
-      background: transparent;
+      background: none;
+      border: none;
       color: var(--muted);
-      font-size: 0.88rem;
-      padding: 6px 10px;
       text-decoration: underline;
-    }
-
-    .link-btn:hover {
-      color: var(--text);
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 6px;
     }
 
     .admin-panel {
-      margin-top: 18px;
-      display: none;
+      margin-top: 14px;
     }
 
-    .admin-controls {
+    .admin-row {
       display: flex;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
 
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: 12px;
+    .admin-row input {
+      flex: 1 1 180px;
+    }
+
+    .admin-row button {
+      width: auto;
+      padding: 11px 16px;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
+      margin-top: 10px;
     }
 
-    th, td {
-      padding: 10px 12px;
+    th,
+    td {
       border-bottom: 1px solid var(--border);
+      padding: 8px 6px;
       text-align: left;
-      white-space: nowrap;
-    }
-
-    th {
-      background: var(--card-2);
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .sub-row td {
-      background: rgba(11, 19, 36, 0.72);
-      color: #cbd5e1;
-      font-size: 0.83rem;
     }
 
     .msg {
-      margin-top: 10px;
-      font-size: 0.88rem;
-      color: var(--warning);
-    }
-
-    .hidden {
-      display: none !important;
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="top-bar">
-      <div class="brand">
-        <span>Siberay Siber Güvenlik</span>
-      </div>
-      <div class="badge">10 Soru</div>
-    </div>
-
     <!-- GİRİŞ EKRANI -->
     <section id="viewStart" class="card">
-      <h1>Siber Güvenlik Farkındalık Testi</h1>
-      <p class="sub">
-        Günlük dijital senaryolarda güvenli kararları ayırt etmek için hazırlanan test. 50 soruluk havuzdan her oturumda 10 soru gelir.
+      <h1>Farkındalık Testi</h1>
+      <p class="subtitle">
+        Günlük dijital senaryolarda güvenli kararları ayırt etmek için hazırlanan test. Havuzdaki sorulardan her oturumda 10 soru gelir.
       </p>
 
       <div class="topics">
@@ -338,16 +281,17 @@
         <div class="topic-chip">KVKK &amp; Mahremiyet</div>
       </div>
 
- <form id="startForm" onsubmit="return false;">
-  <div class="form-group">
-    <label for="playerName" class="label-stack">
-      <span class="label-nick">Takma ad (opsiyonel)</span>
-      <span class="label-name">Ad</span>
-    </label>
-    <input id="playerName" type="text" placeholder="Adını veya takma adını yaz" maxlength="40" required />
-  </div>
-  <button id="startBtn" type="button" class="btn-primary">Testi Başlat</button>
-</form>
+      <form id="startForm" onsubmit="return false;">
+        <div class="form-group">
+          <label for="playerName" class="label-stack">
+            <span class="label-nick">Takma ad (opsiyonel)</span>
+            <span class="label-name">Ad</span>
+          </label>
+          <input id="playerName" type="text" placeholder="Adını veya takma adını yaz" maxlength="40" />
+        </div>
+        <button id="startBtn" type="button" class="btn-primary">Testi Başlat</button>
+      </form>
+      <div id="startMsg" class="msg"></div>
     </section>
 
     <!-- SORU EKRANI -->
@@ -375,69 +319,30 @@
       <button id="toggleAdminBtn" type="button" class="link-btn">Yönetici Girişi</button>
     </div>
 
-    <section id="viewAdmin" class="card admin-panel">
-      <h2 style="font-size: 1.2rem; margin-bottom: 12px;">Yönetici Paneli</h2>
-      <div id="adminLoginBox">
-        <div class="form-group">
-          <input id="adminPass" type="password" placeholder="Yönetici şifresi" />
-        </div>
-        <button id="adminLoginBtn" type="button" class="btn-secondary">Giriş Yap</button>
-        <div id="adminMsg" class="msg"></div>
+    <section id="viewAdmin" class="card admin-panel hidden">
+      <h2 style="font-size: 1.15rem; margin-bottom: 10px;">Yönetici Paneli</h2>
+      <div class="admin-row">
+        <input id="adminPassInput" type="password" placeholder="Yönetici şifresi" />
+        <button id="adminLoginBtn" type="button" class="btn-primary">Giriş Yap</button>
       </div>
-
-      <div id="adminDataBox" class="hidden">
-        <div class="admin-controls">
-          <button id="refreshRecordsBtn" type="button" class="btn-secondary btn-small">Sonuçları Listele</button>
-          <button id="clearLocalBtn" type="button" class="btn-secondary btn-small">Yerel Cihaz Havuzunu Sıfırla</button>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Ad</th>
-                <th>Puan</th>
-                <th>Doğru</th>
-                <th>IP</th>
-                <th>Tarih</th>
-                <th>Detay</th>
-              </tr>
-            </thead>
-            <tbody id="adminTableBody"></tbody>
-          </table>
-        </div>
-        <div id="adminStatusMsg" class="msg"></div>
+      <div id="adminStatusMsg" class="msg"></div>
+      <div id="adminResultsArea" class="hidden">
+        <table>
+          <thead>
+            <tr>
+              <th>İsim</th>
+              <th>Puan</th>
+              <th>Tarih</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody"></tbody>
+        </table>
       </div>
     </section>
   </div>
 
   <script>
     // Kendi Firebase Realtime Database bilgilerini buraya gir:
-  document.addEventListener("DOMContentLoaded", () => {
-  const startForm = document.getElementById("startForm");
-  const startBtn = document.getElementById("startBtn");
-
-  function triggerStart(e) {
-    if (e) e.preventDefault();
-    if (typeof startQuiz === "function") {
-      startQuiz();
-      return;
-    }
-    const startView = document.getElementById("viewStart");
-    const quizView = document.getElementById("viewQuiz");
-    if (startView && quizView) {
-      startView.classList.add("hidden");
-      quizView.classList.remove("hidden");
-    }
-  }
-
-  if (startForm) {
-    startForm.addEventListener("submit", triggerStart);
-  }
-  if (startBtn) {
-    startBtn.addEventListener("click", triggerStart);
-  }
-});
-    
     const FIREBASE_CONFIG = {
       apiKey: "FIREBASE_API_KEY",
       databaseURL: "https://PROJE_ADI-default-rtdb.firebaseio.com"
@@ -447,5 +352,332 @@
     const QUESTIONS_PER_TEST = 10;
 
     const QUESTION_POOL = [
-      { id: 1, topic: "Oltalama (Phishing)", q: "Okul e-postana 'Hesabın 2 saat içinde kapatılacak, doğrulama için tıkla' içerikli mail geldi. Bağlantı 'okul-guvenlik-kontrol.com' adresine gidiyor. İlk kontrol etmen gereken nedir?", options: ["Alan adının resmi okul domaini ile birebir eşleşip eşleşmediği", "Maildeki yazı tipinin kalın olup olmadığı", "Gönderen adının Türkçe karakter içerip içermediği", "Ekli bir görsel olup olmadığı"], a: 0 },
-      { id: 2, topic: "Gü
+      {
+        id: 1,
+        topic: "Oltalama (Phishing)",
+        q: "Okul e-postana 'Hesabın 2 saat içinde kapatılacak, doğrulama için tıkla' içerikli mail geldi. Bağlantı 'okul-guvenlik-kontrol.com' adresine gidiyor. İlk kontrol etmen gereken nedir?",
+        options: [
+          "Alan adının resmi okul domaini ile birebir eşleşip eşleşmediği",
+          "Maildeki yazı tipinin kalın olup olmadığı",
+          "Gönderenin maili gece mi gündüz mü attığı",
+          "Ekte dosya yoksa şifreyi hemen girmek"
+        ],
+        answer: 0
+      },
+      {
+        id: 2,
+        topic: "Güçlü Şifre",
+        q: "Aşağıdaki şifre seçeneklerinden hangisi siber saldırılara karşı en dayanıklıdır?",
+        options: [
+          "ilker1234",
+          "Sultanbeyli2026",
+          "K9#mP2$vL8!xR4",
+          "sifre123456"
+        ],
+        answer: 2
+      },
+      {
+        id: 3,
+        topic: "İki Adımlı Doğrulama",
+        q: "İki Adımlı Doğrulama (2FA) açık olduğunda hesabın ne avantaj sağlar?",
+        options: [
+          "Şifren sızdırılsa bile ikinci doğrulama adımı olmadan giriş zorlaşır",
+          "İnternet hızını artırır",
+          "Virüs taraması yapmadan zararlı dosyayı temizler",
+          "Tarayıcı geçmişini otomatik siler"
+        ],
+        answer: 0
+      },
+      {
+        id: 4,
+        topic: "Smishing",
+        q: "Telefonuna SMS ile kargo gecikmesi bahanesiyle kısaltılmış şüpheli bir link geldi. En güvenli davranış nedir?",
+        options: [
+          "Linke tıklayıp kart bilgisiyle kargo ücretini ödemek",
+          "Linke tıklamadan resmi uygulamasından veya web sitesinden kontrol etmek",
+          "Gelen numarayı geri arayıp şifreni söylemek",
+          "Mesajı tüm rehbere iletmek"
+        ],
+        answer: 1
+      },
+      {
+        id: 5,
+        topic: "Dijital Ayak İzi",
+        q: "Sosyal medyada paylaştığın bir gönderiyi silmek dijital ayak izini tamamen ortadan kaldırır mı?",
+        options: [
+          "Evet, anında tüm kopyalar yok olur",
+          "Hayır, ekran görüntüsü alınmış veya kopyalanmış olabilir",
+          "Sadece telefon kapalıysa silinir",
+          "Yalnızca yorumlar silinirse kalır"
+        ],
+        answer: 1
+      },
+      {
+        id: 6,
+        topic: "Yazılım Güncelleme",
+        q: "Telefon ve tarayıcı güvenlik güncellemelerini ertelemenin temel riski nedir?",
+        options: [
+          "Bilinen güvenlik açıklarının saldırganlarca kullanılabilmesi",
+          "Ekran parlaklığının azalması",
+          "Klavye dilinin değişmesi",
+          "Pil göstergesinin gizlenmesi"
+        ],
+        answer: 0
+      },
+      {
+        id: 7,
+        topic: "Çerezler",
+        q: "Web sitelerindeki çerezler (cookies) ne işe yarar?",
+        options: [
+          "Oturum bilgisi, tercih ve gezinme verilerini saklamaya yardımcı olur",
+          "Bilgisayar fanını hızlandırır",
+          "Wi-Fi şifresini kırar",
+          "Kamera lensini temizler"
+        ],
+        answer: 0
+      },
+      {
+        id: 8,
+        topic: "KVKK & Mahremiyet",
+        q: "Arkadaşının TC kimlik numarasını, telefonunu veya özel fotoğrafını izinsiz paylaşmak hangi açıdan sakıncalıdır?",
+        options: [
+          "Kişisel veri mahremiyetini ve gizliliğini ihlal eder",
+          "Hiçbir sakıncası yoktur",
+          "Sadece dosya boyutunu büyütür",
+          "Sayfanın geç açılmasına yol açar"
+        ],
+        answer: 0
+      },
+      {
+        id: 9,
+        topic: "Güçlü Şifre",
+        q: "Farklı sitelerde aynı şifreyi kullanmak neden risklidir?",
+        options: [
+          "Bir site veri ihlaline uğrarsa diğer hesapların da risk altına girmesi",
+          "Şifrenin daha çabuk unutulması",
+          "Tarayıcının çökmesi",
+          "E-posta kutusunun dolması"
+        ],
+        answer: 0
+      },
+      {
+        id: 10,
+        topic: "Oltalama (Phishing)",
+        q: "Ücretsiz oyun hilesi veya crack program vadeden sitelerden indirilen dosyalarla ilgili en doğru yaklaşım nedir?",
+        options: [
+          "Kaynak güvenilir değilse indirmemek ve çalıştırmamak",
+          "Antivirüsü kapatıp hemen çalıştırmak",
+          "Yönetici izni verip kurmak",
+          "Şifreni dosya adını yaparak açmak"
+        ],
+        answer: 0
+      }
+    ];
+
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let selectedOption = null;
+    let currentPlayer = "Anonim";
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function showView(viewId) {
+      ["viewStart", "viewQuiz", "viewResult"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("hidden", id !== viewId);
+      });
+    }
+
+    function renderQuestion() {
+      const qObj = activeQuestions[currentIndex];
+      selectedOption = null;
+
+      document.getElementById("qCounter").textContent =
+        `Soru ${currentIndex + 1} / ${activeQuestions.length}`;
+      document.getElementById("qTopic").textContent = qObj.topic;
+      document.getElementById("qText").textContent = qObj.q;
+
+      const optionsBox = document.getElementById("qOptions");
+      optionsBox.innerHTML = "";
+
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.disabled = true;
+      nextBtn.textContent =
+        currentIndex === activeQuestions.length - 1 ? "Testi Bitir" : "Sonraki Soru";
+
+      qObj.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = optText;
+        btn.addEventListener("click", () => {
+          selectedOption = idx;
+          optionsBox.querySelectorAll(".option-btn").forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          nextBtn.disabled = false;
+        });
+        optionsBox.appendChild(btn);
+      });
+    }
+
+    async function saveScoreToFirebase(record) {
+      if (
+        !FIREBASE_CONFIG.databaseURL ||
+        FIREBASE_CONFIG.databaseURL.includes("PROJE_ADI")
+      ) {
+        return;
+      }
+      try {
+        await fetch(`${FIREBASE_CONFIG.databaseURL}/results.json`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(record)
+        });
+      } catch (err) {
+        console.warn("Firebase kayıt hatası:", err);
+      }
+    }
+
+    function finishQuiz() {
+      const total = activeQuestions.length;
+      const percent = Math.round((score / total) * 100);
+      document.getElementById("resultDetail").textContent =
+        `${currentPlayer} — ${score} / ${total} doğru (%${percent})`;
+
+      saveScoreToFirebase({
+        name: currentPlayer,
+        score: score,
+        total: total,
+        percent: percent,
+        date: new Date().toLocaleString("tr-TR")
+      });
+
+      showView("viewResult");
+    }
+
+    function startQuiz() {
+      const nameInput = document.getElementById("playerName");
+      const rawName = nameInput ? nameInput.value.trim() : "";
+      currentPlayer = rawName || "Anonim";
+
+      activeQuestions = shuffleArray(QUESTION_POOL).slice(
+        0,
+        Math.min(QUESTIONS_PER_TEST, QUESTION_POOL.length)
+      );
+      currentIndex = 0;
+      score = 0;
+
+      showView("viewQuiz");
+      renderQuestion();
+    }
+
+    function triggerStart(e) {
+      if (e) e.preventDefault();
+      startQuiz();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const startForm = document.getElementById("startForm");
+      const startBtn = document.getElementById("startBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const restartBtn = document.getElementById("restartBtn");
+      const toggleAdminBtn = document.getElementById("toggleAdminBtn");
+      const adminLoginBtn = document.getElementById("adminLoginBtn");
+
+      if (startForm) {
+        startForm.addEventListener("submit", triggerStart);
+      }
+      if (startBtn) {
+        startBtn.addEventListener("click", triggerStart);
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+          if (selectedOption === null) return;
+          if (selectedOption === activeQuestions[currentIndex].answer) {
+            score += 1;
+          }
+          currentIndex += 1;
+          if (currentIndex < activeQuestions.length) {
+            renderQuestion();
+          } else {
+            finishQuiz();
+          }
+        });
+      }
+
+      if (restartBtn) {
+        restartBtn.addEventListener("click", () => {
+          showView("viewStart");
+        });
+      }
+
+      if (toggleAdminBtn) {
+        toggleAdminBtn.addEventListener("click", () => {
+          const adminView = document.getElementById("viewAdmin");
+          if (adminView) adminView.classList.toggle("hidden");
+        });
+      }
+
+      if (adminLoginBtn) {
+        adminLoginBtn.addEventListener("click", async () => {
+          const passInput = document.getElementById("adminPassInput");
+          const statusMsg = document.getElementById("adminStatusMsg");
+          const resultsArea = document.getElementById("adminResultsArea");
+          const tbody = document.getElementById("adminTableBody");
+
+          if (!passInput || passInput.value !== ADMIN_PASSCODE) {
+            if (statusMsg) statusMsg.textContent = "Şifre hatalı.";
+            return;
+          }
+
+          if (statusMsg) statusMsg.textContent = "Kayıtlar yükleniyor...";
+          if (resultsArea) resultsArea.classList.remove("hidden");
+          if (tbody) tbody.innerHTML = "";
+
+          if (
+            !FIREBASE_CONFIG.databaseURL ||
+            FIREBASE_CONFIG.databaseURL.includes("PROJE_ADI")
+          ) {
+            if (statusMsg) {
+              statusMsg.textContent =
+                "Firebase databaseURL henüz girilmemiş; yeni test sonuçları bu cihazda ekranda görünür.";
+            }
+            return;
+          }
+
+          try {
+            const res = await fetch(`${FIREBASE_CONFIG.databaseURL}/results.json`);
+            const data = await res.json();
+            if (!data) {
+              if (statusMsg) statusMsg.textContent = "Henüz kayıtlı sonuç yok.";
+              return;
+            }
+            const rows = Object.values(data).reverse();
+            rows.forEach((item) => {
+              const tr = document.createElement("tr");
+              tr.innerHTML = `
+                <td>${item.name || "Anonim"}</td>
+                <td>${item.score}/${item.total}</td>
+                <td>${item.date || "-"}</td>
+              `;
+              tbody.appendChild(tr);
+            });
+            if (statusMsg) statusMsg.textContent = `Toplam ${rows.length} kayıt bulundu.`;
+          } catch (err) {
+            if (statusMsg) statusMsg.textContent = "Kayıtlar alınamadı.";
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
